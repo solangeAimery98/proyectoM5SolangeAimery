@@ -1,28 +1,13 @@
-import { useEffect, useState } from "react";
+import { useTheme } from "../hooks/useTheme";
 import "../styles/Navbar.css";
 
 export const Navbar = () => {
-    const [isDark, setIsDark] = useState(() => {
-        return localStorage.getItem("theme") === "dark";
-    });
+    const { theme, toggleTheme } = useTheme();
 
     // Cantidad provisoria de productos en el carrito
     const cartCount = 0;
 
-    // Aplicar el tema seleccionado
-    useEffect(() => {
-        if (isDark) {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-        }
-    }, [isDark]);
-
-    const toggleTheme = () => {
-        setIsDark((previousTheme) => !previousTheme);
-    };
+    const isDark = theme === "dark";
 
     return (
         <header className="navbar">

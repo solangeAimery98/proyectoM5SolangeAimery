@@ -1,43 +1,23 @@
-import type { Product } from "../types/Product";
 import { ProductCard } from "./ProductCard";
+import { useProducts } from "../hooks/useProducts";
+
 import "../styles/ProductList.css";
 
-const products: Product[] = [
-    {
-        id: "p1",
-        name: "Zapatillas Runner Pro",
-        price: 85000,
-        category: "Calzado",
-        description: "Zapatillas deportivas ideales para running y entrenamiento.",
-        stock: 15,
-    },
-    {
-        id: "p2",
-        name: "Mochila Ergonómica",
-        price: 45000,
-        category: "Accesorios",
-        description: "Mochila funcional con diseño moderno y múltiples compartimentos.",
-        stock: 20,
-    },
-    {
-        id: "p3",
-        name: "Auriculares ANC",
-        price: 65000,
-        category: "Tecnología",
-        description: "Auriculares inalámbricos con cancelación activa de ruido.",
-        stock: 10,
-    },
-    {
-        id: "p4",
-        name: "Smartwatch Active",
-        price: 120000,
-        category: "Tecnología",
-        description: "Reloj inteligente para acompañar tus actividades diarias.",
-        stock: 8,
-    },
-];
-
 export const ProductList = () => {
+    const { products, isLoading, error } = useProducts();
+
+    if (isLoading) {
+        return <p>Cargando productos...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
+
+    if (products.length === 0) {
+        return <p>No hay productos disponibles.</p>;
+    }
+
     return (
         <section className="product-list">
 

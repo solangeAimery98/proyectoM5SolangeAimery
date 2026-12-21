@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
@@ -17,6 +17,7 @@ import "../styles/Page.css";
 export const RegisterPage = () => {
     const { register, loginWithGoogle } = useAuth();
     const { submit, pendingMethod, errorMessage } = useAuthSubmit();
+    const location = useLocation();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -125,7 +126,12 @@ export const RegisterPage = () => {
 
                 <p className="auth-form__footer">
                     ¿Ya tenés cuenta?{" "}
-                    <Link to="/login" className="auth-form__link">
+                    {/* state: conserva la página que quería ver */}
+                    <Link
+                        to="/login"
+                        state={location.state}
+                        className="auth-form__link"
+                    >
                         Iniciá sesión
                     </Link>
                 </p>

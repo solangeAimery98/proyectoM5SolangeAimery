@@ -30,9 +30,11 @@ export const Navbar = () => {
     const handleLogout = async () => {
         closeMenu();
 
+        // Primero salimos de la página privada: si no, el guardia nos mandaría a /login
+        navigate("/");
+
         try {
             await logout();
-            navigate("/");
         } catch (error) {
             console.error("No se pudo cerrar la sesión:", error);
         }

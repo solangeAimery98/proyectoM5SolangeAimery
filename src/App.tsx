@@ -1,5 +1,8 @@
 import { Routes, Route } from "react-router";
 
+import { GuestRoute } from "./components/GuestRoute";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+
 import { MainLayout } from "./layouts/MainLayout";
 import { AdminLayout } from "./layouts/AdminLayout";
 
@@ -30,11 +33,17 @@ function App() {
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/cart" element={<CartPage />} />
 
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        {/* Solo visitantes: con sesión iniciada redirige */}
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+        </Route>
 
-        <Route path="/orders" element={<OrdersPage />} />
-        <Route path="/orders/:id" element={<OrderDetailPage />} />
+        {/* Solo con sesión iniciada (cliente o admin) */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="/orders/:id" element={<OrderDetailPage />} />
+        </Route>
 
         {/* Comodín: cualquier URL que no coincida con las rutas anteriores */}
         <Route path="*" element={<NotFoundPage />} />
@@ -42,17 +51,19 @@ function App() {
 
       {/* ===== PANEL ADMIN ===== */}
       {/* Va AFUERA de MainLayout para no heredar la Navbar de la tienda.
-          Fase 2: se protege para que solo entren usuarios con rol admin. */}
-      <Route path="/admin" element={<AdminLayout />}>
-        {/* index: lo que se muestra en /admin exacto */}
-        <Route index element={<AdminDashboardPage />} />
+          El guardia envuelve al layout: sin rol admin no se dibuja nada del panel. */}
+      <Route element={<ProtectedRoute requiredRole="admin" />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          {/* index: lo que se muestra en /admin exacto */}
+          <Route index element={<AdminDashboardPage />} />
 
-        {/* Rutas relativas (sin "/"): products → /admin/products */}
-        <Route path="products" element={<AdminProductsPage />} />
-        <Route path="orders" element={<AdminOrdersPage />} />
+          {/* Rutas relativas (sin "/"): products → /admin/products */}
+          <Route path="products" element={<AdminProductsPage />} />
+          <Route path="orders" element={<AdminOrdersPage />} />
 
-        {/* 404 dentro del panel: /admin/lo-que-sea mantiene el layout admin */}
-        <Route path="*" element={<NotFoundPage />} />
+          {/* 404 dentro del panel: /admin/lo-que-sea mantiene el layout admin */}
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Route>
     </Routes>
   );

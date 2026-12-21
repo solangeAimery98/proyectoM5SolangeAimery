@@ -145,6 +145,20 @@
     color: var(--foreground);
 }
 
+/* "Cerrar sesión" es un <button>: se le quita el aspecto propio del navegador */
+.navbar__link--button {
+    width: 100%;
+
+    background-color: transparent;
+    border: none;
+
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+
+    cursor: pointer;
+}
+
 /* NavLink agrega la clase "active" cuando su ruta coincide con la URL */
 .navbar__link.active {
     background-color: var(--background-3);

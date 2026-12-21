@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 
+import { useAuth } from "../hooks/useAuth";
 import { useTheme } from "../hooks/useTheme";
 import "../styles/Navbar.css";
 
 export const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
+    const { user, isLoading, logout } = useAuth();
+    const navigate = useNavigate();
 
     // Estado local: solo la Navbar necesita saber si el menú mobile está abierto
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,6 +25,17 @@ export const Navbar = () => {
     // Al navegar cerramos el menú para que no tape la página nueva
     const closeMenu = () => {
         setIsMenuOpen(false);
+    };
+
+    const handleLogout = async () => {
+        closeMenu();
+
+        try {
+            await logout();
+            navigate("/");
+        } catch (error) {
+            console.error("No se pudo cerrar la sesión:", error);
+        }
     };
 
     return (
@@ -98,18 +112,45 @@ export const Navbar = () => {
                             </NavLink>
                         </li>
 
-                        {/* Fase 2: estos links van a depender de si hay sesión iniciada */}
-                        <li>
-                            <NavLink to="/orders" className="navbar__link" onClick={closeMenu}>
-                                Mis órdenes
-                            </NavLink>
-                        </li>
+                        {/* Con sesión iniciada (cliente o admin) */}
+                        {user && (
+                            <li>
+                                <NavLink to="/orders" className="navbar__link" onClick={closeMenu}>
+                                    Mis órdenes
+                                </NavLink>
+                            </li>
+                        )}
 
-                        <li>
-                            <NavLink to="/login" className="navbar__link" onClick={closeMenu}>
-                                Iniciar sesión
-                            </NavLink>
-                        </li>
+                        {/* Solo admin. Ocultar el link no protege la ruta */}
+                        {user?.role === "admin" && (
+                            <li>
+                                <NavLink to="/admin" className="navbar__link" onClick={closeMenu}>
+                                    Panel admin
+                                </NavLink>
+                            </li>
+                        )}
+
+                        {/* Es un botón porque hace una acción, no navega */}
+                        {user && (
+                            <li>
+                                <button
+                                    type="button"
+                                    className="navbar__link navbar__link--button"
+                                    onClick={handleLogout}
+                                >
+                                    Cerrar sesión
+                                </button>
+                            </li>
+                        )}
+
+                        {/* Visitante: esperamos a isLoading para no mostrarlo por error */}
+                        {!isLoading && !user && (
+                            <li>
+                                <NavLink to="/login" className="navbar__link" onClick={closeMenu}>
+                                    Iniciar sesión
+                                </NavLink>
+                            </li>
+                        )}
                     </ul>
                 </nav>
 

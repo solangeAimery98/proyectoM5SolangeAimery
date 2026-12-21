@@ -1,4 +1,5 @@
 import type { Product } from "../types/Product";
+import { Button } from "./ui/Button";
 import "../styles/ProductCard.css";
 
 interface ProductCardProps {
@@ -45,13 +46,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
                         ${product.price.toLocaleString("es-AR")}
                     </span>
 
-                    <button
-                        className="product-card__button"
-                        type="button"
-                        disabled
-                    >
+                    {/* Fase 3: se habilita cuando exista el carrito */}
+                    <Button fullWidth disabled>
                         Agregar al carrito
-                    </button>
+                    </Button>
 
                 </div>
             </div>

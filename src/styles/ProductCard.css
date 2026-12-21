@@ -107,26 +107,3 @@
     font-size: var(--font-size-lg);
     font-weight: bold;
 }
-
-/* Button */
-
-.product-card__button {
-    width: 100%;
-    padding: 12px;
-
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-
-    border-radius: var(--radius-md);
-
-    font-weight: 600;
-
-    transition:
-        background-color 0.2s ease,
-        opacity 0.2s ease;
-}
-
-.product-card__button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-}

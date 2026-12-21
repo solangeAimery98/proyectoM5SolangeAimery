@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { ButtonLink } from "../components/ui/ButtonLink";
 
 import "../styles/NotFoundPage.css";
 
@@ -15,10 +15,10 @@ export const NotFoundPage = () => {
                 La página que buscás no existe o fue movida.
             </p>
 
-            {/* Link navega sin recargar la página */}
-            <Link to="/" className="not-found__link">
+            {/* ButtonLink: navega como un Link pero se ve como un botón */}
+            <ButtonLink to="/">
                 Volver a la tienda
-            </Link>
+            </ButtonLink>
         </section>
     );
 };

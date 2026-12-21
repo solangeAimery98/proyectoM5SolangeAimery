@@ -35,21 +35,6 @@
     font-size: var(--font-size-md);
 }
 
-.not-found__link {
-    padding: var(--space-sm) var(--space-lg);
-    border-radius: var(--radius-full);
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-}
-
-.not-found__link:hover,
-.not-found__link:focus-visible {
-    background-color: var(--primary-hover);
-}
-
 /* Tablet en adelante */
 @media (min-width: 768px) {
     .not-found {

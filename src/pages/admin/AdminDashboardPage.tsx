@@ -1,3 +1,5 @@
+import { PageHeader } from "../../components/ui/PageHeader";
+
 import "../../styles/Page.css";
 
 /* Portada del panel admin: la ruta es /admin (ruta index) */
@@ -5,7 +7,7 @@ import "../../styles/Page.css";
 export const AdminDashboardPage = () => {
     return (
         <section className="page">
-            <h1 className="page__title">Dashboard</h1>
+            <PageHeader title="Dashboard" />
 
             <p className="page__text">
                 Bienvenida al panel de administración. Desde el menú podés gestionar

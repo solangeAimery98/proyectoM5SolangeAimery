@@ -1,5 +1,7 @@
 /* =========================================
    PRODUCT LIST
+   Mobile-first: base para celular, @media (min-width) para pantallas grandes.
+   El encabezado lo dibuja el componente PageHeader (styles/ui/PageHeader.css).
    ========================================= */
 
 .product-list {
@@ -7,67 +9,26 @@
     max-width: 1200px;
 
     margin: 0 auto;
-    padding: 48px var(--space-lg);
+    padding: var(--space-xl) var(--space-md);
 }
 
-/* Header */
-
-.product-list__header {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.product-list__eyebrow {
-    display: inline-block;
-
-    color: var(--primary);
-    font-size: var(--font-size-sm);
-    font-weight: bold;
-    letter-spacing: 2px;
-
-    margin-bottom: var(--space-sm);
-}
-
-.product-list__title {
-    background: none;
-    padding: 0;
-    margin: 0 0 var(--space-sm);
-
-    color: var(--foreground);
-    font-size: 2rem;
-}
-
-.product-list__subtitle {
-    color: var(--muted);
-    font-size: var(--font-size-md);
-}
-
-/* Grid */
+/* Grid: auto-fit crea tantas columnas como entren (mínimo 220px cada una) */
 
 .product-list__grid {
     display: grid;
-
-    grid-template-columns: repeat(auto-fit,
-            minmax(250px, 1fr));
-
-    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
 }
 
-/* Responsive */
+/* Tablet en adelante */
 
-@media (max-width: 600px) {
+@media (min-width: 768px) {
     .product-list {
-        padding: 32px var(--space-md);
-    }
-
-    .product-list__title {
-        font-size: var(--font-size-lg);
+        padding: var(--space-2xl) var(--space-lg);
     }
 
     .product-list__grid {
-        grid-template-columns: repeat(auto-fit,
-                minmax(220px, 1fr));
-
-        gap: var(--space-md);
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--space-lg);
     }
 }

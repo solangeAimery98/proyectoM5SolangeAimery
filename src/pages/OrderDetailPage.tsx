@@ -1,5 +1,7 @@
 import { useParams } from "react-router";
 
+import { PageHeader } from "../components/ui/PageHeader";
+
 import "../styles/Page.css";
 
 /* Detalle de una orden: la ruta es /orders/:id */
@@ -10,7 +12,7 @@ export const OrderDetailPage = () => {
 
     return (
         <section className="page">
-            <h1 className="page__title">Detalle de la orden</h1>
+            <PageHeader title="Detalle de la orden" />
 
             <p className="page__text">
                 Orden: <span className="page__highlight">{id}</span>

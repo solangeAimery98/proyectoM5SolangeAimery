@@ -1,3 +1,5 @@
+import { PageHeader } from "../../components/ui/PageHeader";
+
 import "../../styles/Page.css";
 
 /* Gestión de órdenes: la ruta es /admin/orders */
@@ -5,7 +7,7 @@ import "../../styles/Page.css";
 export const AdminOrdersPage = () => {
     return (
         <section className="page">
-            <h1 className="page__title">Órdenes</h1>
+            <PageHeader title="Órdenes" />
 
             <p className="page__text">
                 En la Fase 5 vamos a listar todas las órdenes, filtrarlas por estado y

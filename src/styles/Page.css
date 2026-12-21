@@ -14,12 +14,6 @@
     padding: var(--space-xl) var(--space-md);
 }
 
-.page__title {
-    margin: 0;
-    color: var(--foreground);
-    font-size: var(--font-size-xl);
-}
-
 .page__text {
     margin: 0;
     color: var(--muted);
@@ -38,9 +32,5 @@
     .page {
         gap: var(--space-md);
         padding: var(--space-3xl) var(--space-lg);
-    }
-
-    .page__title {
-        font-size: var(--font-size-2xl);
     }
 }

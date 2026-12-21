@@ -1,4 +1,5 @@
 import { ProductCard } from "./ProductCard";
+import { PageHeader } from "./ui/PageHeader";
 import { useProducts } from "../hooks/useProducts";
 
 import "../styles/ProductList.css";
@@ -21,19 +22,12 @@ export const ProductList = () => {
     return (
         <section className="product-list">
 
-            <div className="product-list__header">
-                <span className="product-list__eyebrow">
-                    NUESTRA COLECCIÓN
-                </span>
-
-                <h1 className="product-list__title">
-                    Descubrí nuestros productos
-                </h1>
-
-                <p className="product-list__subtitle">
-                    Encontrá tus próximos favoritos.
-                </p>
-            </div>
+            <PageHeader
+                eyebrow="Nuestra colección"
+                title="Descubrí nuestros productos"
+                subtitle="Encontrá tus próximos favoritos."
+                align="center"
+            />
 
             <div className="product-list__grid">
                 {products.map((product) => (

@@ -14,7 +14,7 @@ import { ensureUserProfile } from "./users.service";
 /* Autenticación con Firebase Auth.
    Si algo falla, el error se propaga: lo maneja quien llama a la función. */
 
-interface RegisterData {
+export interface RegisterData {
     name: string;
     email: string;
     password: string;

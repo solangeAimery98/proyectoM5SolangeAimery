@@ -1,0 +1,67 @@
+/* =========================================
+   NOT FOUND PAGE (404)
+   Mobile-first: los estilos base son para celular
+   y los @media (min-width) agregan ajustes para pantallas grandes.
+   ========================================= */
+
+.not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    min-height: 60vh;
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+}
+
+.not-found__code {
+    color: var(--accent);
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.not-found__title {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--font-size-lg);
+}
+
+.not-found__text {
+    margin: 0;
+    max-width: 32ch;
+    color: var(--muted);
+    font-size: var(--font-size-md);
+}
+
+.not-found__link {
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.not-found__link:hover,
+.not-found__link:focus-visible {
+    background-color: var(--primary-hover);
+}
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+    .not-found {
+        gap: var(--space-lg);
+        padding: var(--space-3xl) var(--space-lg);
+    }
+
+    .not-found__code {
+        font-size: 4rem;
+    }
+
+    .not-found__title {
+        font-size: var(--font-size-2xl);
+    }
+}

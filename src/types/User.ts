@@ -1,7 +1,7 @@
 export type UserRole = "customer" | "admin";
 
 export interface User {
-    id: number;
+    uid: string; // identificador que asigna Firebase Auth
     name: string;
     email: string;
     image?: string;

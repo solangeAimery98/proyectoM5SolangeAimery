@@ -1,7 +1,6 @@
 import {
     collection,
     getDocs,
-    getFirestore,
     doc,
     getDoc,
     query,
@@ -9,10 +8,8 @@ import {
     orderBy,
 } from "firebase/firestore";
 
-import app from "../config/firebase";
+import { db } from "../config/firebase";
 import type { Product } from "../types/Product";
-
-const db = getFirestore(app);
 
 // Obtener todos los productos
 export const getProducts = async (): Promise<Product[]> => {

@@ -1,27 +1,63 @@
 /* =========================================
    NAVBAR
+   Mobile-first: los estilos base son para celular
+   y los @media (min-width) agregan ajustes para pantallas grandes.
    ========================================= */
 
 .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
     width: 100%;
     background-color: var(--background-2);
     color: var(--foreground);
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
-    padding: var(--space-md) var(--space-lg);
+    padding: var(--space-sm) var(--space-md);
 
     transition:
         background-color 0.3s ease,
         color 0.3s ease;
 }
 
+/* En celular los elementos pueden "bajar de línea" (flex-wrap):
+   así el menú desplegable ocupa una fila completa debajo de la barra. */
 .navbar__container {
     max-width: 1200px;
     margin: 0 auto;
 
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+/* =========================================
+   MENU BUTTON (hamburguesa, solo celular)
+   ========================================= */
+
+.navbar__menu-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--foreground);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.navbar__menu-button:hover {
+    background-color: var(--background-3);
 }
 
 /* =========================================
@@ -31,7 +67,7 @@
 .navbar__brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-sm);
 
     color: var(--foreground);
     text-decoration: none;
@@ -56,19 +92,75 @@
 }
 
 .navbar__brand-name {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-sm);
     font-weight: bold;
     letter-spacing: 0.3px;
+}
+
+/* =========================================
+   MENU (links de navegación)
+   ========================================= */
+
+/* Celular: oculto por defecto; ocupa una fila entera al final (order) */
+.navbar__menu {
+    display: none;
+    order: 4;
+    flex-basis: 100%;
+}
+
+/* Celular: se muestra cuando el estado isMenuOpen es true */
+.navbar__menu--open {
+    display: block;
+}
+
+.navbar__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+
+    margin: 0;
+    padding: var(--space-sm) 0;
+    list-style: none;
+
+    border-top: 1px solid var(--border);
+}
+
+.navbar__link {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: var(--radius-md);
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.navbar__link:hover {
+    background-color: var(--background-3);
+    color: var(--foreground);
+}
+
+/* NavLink agrega la clase "active" cuando su ruta coincide con la URL */
+.navbar__link.active {
+    background-color: var(--background-3);
+    color: var(--primary);
 }
 
 /* =========================================
    ACTIONS
    ========================================= */
 
+/* margin-left: auto empuja las acciones hacia la derecha */
 .navbar__actions {
     display: flex;
     align-items: center;
-    gap: var(--space-md);
+    gap: var(--space-sm);
+    margin-left: auto;
 }
 
 /* =========================================
@@ -91,16 +183,24 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
 
-    /* Ahora es un <a> (Link): quitamos el subrayado por defecto de los enlaces */
+    /* Es un <a> (NavLink): quitamos el subrayado por defecto de los enlaces */
     text-decoration: none;
 
     transition:
         background-color 0.2s ease,
+        border-color 0.2s ease,
         color 0.2s ease;
 }
 
 .navbar__cart-button:hover {
     background-color: var(--background-3);
+}
+
+/* Estamos en /cart */
+.navbar__cart-button.active {
+    background-color: var(--background-3);
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 .navbar__cart-count {
@@ -156,26 +256,69 @@
     transform: rotate(15deg);
 }
 
+/* =========================================
+   FOCUS (navegación con teclado)
+   ========================================= */
+
 .navbar__theme-button:focus-visible,
-.navbar__cart-button:focus-visible {
+.navbar__cart-button:focus-visible,
+.navbar__menu-button:focus-visible,
+.navbar__link:focus-visible,
+.navbar__brand:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 4px;
 }
 
 /* =========================================
-   RESPONSIVE
+   TABLET Y ESCRITORIO (min-width: 768px)
    ========================================= */
 
-@media (max-width: 480px) {
+@media (min-width: 768px) {
     .navbar {
-        padding: var(--space-md);
+        padding: var(--space-md) var(--space-lg);
+    }
+
+    .navbar__container {
+        flex-wrap: nowrap;
+        gap: var(--space-lg);
+    }
+
+    /* En pantallas grandes no hace falta la hamburguesa */
+    .navbar__menu-button {
+        display: none;
+    }
+
+    .navbar__brand {
+        gap: 12px;
     }
 
     .navbar__brand-name {
-        font-size: var(--font-size-sm);
+        font-size: var(--font-size-md);
+    }
+
+    /* El menú siempre visible, en el centro de la barra */
+    .navbar__menu {
+        display: block;
+        order: 0;
+        flex: 1;
+        flex-basis: auto;
+    }
+
+    .navbar__links {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--space-sm);
+        padding: 0;
+        border-top: none;
+    }
+
+    .navbar__link {
+        padding: var(--space-sm) var(--space-md);
+        border-radius: var(--radius-full);
     }
 
     .navbar__actions {
-        gap: var(--space-sm);
+        gap: var(--space-md);
+        margin-left: 0;
     }
 }

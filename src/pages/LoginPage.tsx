@@ -5,6 +5,8 @@ import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { FormField } from "../components/ui/FormField";
 import { PageHeader } from "../components/ui/PageHeader";
+import { useAuth } from "../hooks/useAuth";
+import { useAuthSubmit } from "../hooks/useAuthSubmit";
 import { validateLogin } from "../utils/validators";
 
 import "../styles/AuthForm.css";
@@ -13,6 +15,9 @@ import "../styles/Page.css";
 /* Inicio de sesión: la ruta es /login */
 
 export const LoginPage = () => {
+    const { login, loginWithGoogle } = useAuth();
+    const { submit, pendingMethod, errorMessage } = useAuthSubmit();
+
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [hasSubmitted, setHasSubmitted] = useState(false);
@@ -26,7 +31,9 @@ export const LoginPage = () => {
         event.preventDefault(); // evita que el navegador recargue la página
         setHasSubmitted(true);
 
-        // Pendiente: si isValid, llamar a loginWithEmail
+        if (!isValid) return;
+
+        submit("email", () => login(email.trim(), password));
     };
 
     return (
@@ -64,23 +71,31 @@ export const LoginPage = () => {
                         error={visibleErrors.password}
                     />
 
-                    {/* Provisional: se quita al conectar Firebase */}
-                    {hasSubmitted && isValid && (
-                        <p className="auth-form__notice" role="status">
-                            Los datos son válidos. El inicio de sesión todavía no
-                            está conectado.
+                    {errorMessage && (
+                        <p className="auth-form__error" role="alert">
+                            {errorMessage}
                         </p>
                     )}
 
-                    <Button type="submit" fullWidth>
+                    <Button
+                        type="submit"
+                        fullWidth
+                        isLoading={pendingMethod === "email"}
+                        disabled={pendingMethod !== null}
+                    >
                         Iniciar sesión
                     </Button>
                 </form>
 
                 <p className="auth-form__divider">o</p>
 
-                {/* Pendiente: se habilita al conectar loginWithGoogle */}
-                <Button variant="secondary" fullWidth disabled>
+                <Button
+                    variant="secondary"
+                    fullWidth
+                    isLoading={pendingMethod === "google"}
+                    disabled={pendingMethod !== null}
+                    onClick={() => submit("google", loginWithGoogle)}
+                >
                     Continuar con Google
                 </Button>
 

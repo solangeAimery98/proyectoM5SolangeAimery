@@ -35,12 +35,14 @@
     background-color: var(--border);
 }
 
-.auth-form__notice {
+/* Error que devuelve Firebase (los de cada campo están en FormField) */
+.auth-form__error {
     margin: 0;
     padding: var(--space-md);
     background-color: var(--background-2);
+    border: 1px solid var(--danger);
     border-radius: var(--radius-md);
-    color: var(--foreground);
+    color: var(--danger);
     font-size: var(--font-size-sm);
 }
 

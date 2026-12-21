@@ -1,26 +1,13 @@
 /* =========================================
    PRODUCT CARD
+   La caja (borde, fondo, hover) la define Card (styles/ui/Card.css).
    ========================================= */
 
 .product-card {
     display: flex;
     flex-direction: column;
 
-    background-color: var(--background-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-
-    overflow: hidden;
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease,
-        background-color 0.3s ease;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-sm);
+    overflow: hidden; /* recorta la imagen en las esquinas redondeadas */
 }
 
 /* Image */

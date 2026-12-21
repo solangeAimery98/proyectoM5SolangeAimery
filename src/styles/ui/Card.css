@@ -1,0 +1,21 @@
+/* =========================================
+   CARD (caja reutilizable)
+   Solo define la caja; el contenido trae sus propios estilos.
+   ========================================= */
+
+.card {
+    background-color: var(--background-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.3s ease;
+}
+
+/* Tarjetas que reaccionan al mouse (ej. productos) */
+.card--interactive:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-sm);
+}

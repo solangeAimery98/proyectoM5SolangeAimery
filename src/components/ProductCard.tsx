@@ -1,5 +1,6 @@
 import type { Product } from "../types/Product";
 import { Button } from "./ui/Button";
+import { Card } from "./ui/Card";
 import "../styles/ProductCard.css";
 
 interface ProductCardProps {
@@ -8,7 +9,7 @@ interface ProductCardProps {
 
 export const ProductCard = ({ product }: ProductCardProps) => {
   return (
-    <article className="product-card">
+    <Card as="article" interactive className="product-card">
       {/* Imagen del producto */}
       <div className="product-card__image-container">
         {product.image ? (
@@ -43,6 +44,6 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           </Button>
         </div>
       </div>
-    </article>
+    </Card>
   );
 };

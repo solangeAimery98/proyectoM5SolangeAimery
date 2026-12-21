@@ -39,7 +39,7 @@ export const ProductsProvider = ({
             } catch (error) {
                 console.error("Error al obtener los productos:", error);
 
-                if (!ignore) setError("No se pudieron cargar los productos");
+                if (!ignore) setError("Revisá tu conexión a internet y volvé a cargar la página.");
             } finally {
                 if (!ignore) setIsLoading(false);
             }

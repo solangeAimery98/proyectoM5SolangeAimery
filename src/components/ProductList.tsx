@@ -1,5 +1,8 @@
 import { ProductCard } from "./ProductCard";
 import { PageHeader } from "./ui/PageHeader";
+import { Spinner } from "./ui/Spinner";
+import { ErrorMessage } from "./ui/ErrorMessage";
+import { EmptyState } from "./ui/EmptyState";
 import { useProducts } from "../hooks/useProducts";
 
 import "../styles/ProductList.css";
@@ -7,16 +10,28 @@ import "../styles/ProductList.css";
 export const ProductList = () => {
     const { products, isLoading, error } = useProducts();
 
+    // Los estados se revisan en orden: cargando → error → vacío → con datos
+
     if (isLoading) {
-        return <p>Cargando productos...</p>;
+        return <Spinner label="Cargando productos..." />;
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return (
+            <ErrorMessage
+                title="No pudimos cargar los productos"
+                message={error}
+            />
+        );
     }
 
     if (products.length === 0) {
-        return <p>No hay productos disponibles.</p>;
+        return (
+            <EmptyState
+                title="No hay productos disponibles"
+                message="Volvé a visitarnos pronto: estamos sumando novedades."
+            />
+        );
     }
 
     return (

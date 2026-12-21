@@ -1,0 +1,65 @@
+/* =========================================
+   AUTH FORM (compartido por login y registro)
+   Mobile-first: ocupa todo el ancho en celular
+   y se limita a 440px en pantallas grandes.
+   ========================================= */
+
+.auth-form {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+}
+
+.auth-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+/* Línea - "o" - línea */
+.auth-form__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin: var(--space-md) 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+}
+
+.auth-form__divider::before,
+.auth-form__divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border);
+}
+
+.auth-form__notice {
+    margin: 0;
+    padding: var(--space-md);
+    background-color: var(--background-2);
+    border-radius: var(--radius-md);
+    color: var(--foreground);
+    font-size: var(--font-size-sm);
+}
+
+.auth-form__footer {
+    margin: var(--space-lg) 0 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+.auth-form__link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+    .auth-form {
+        padding: var(--space-xl);
+    }
+}

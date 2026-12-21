@@ -1,0 +1,153 @@
+/* =========================================
+   ADMIN LAYOUT
+   Mobile-first:
+   - Celular: menú arriba, en fila horizontal deslizable.
+   - Escritorio (>= 768px): menú como barra lateral (sidebar) a la izquierda.
+   ========================================= */
+
+.admin-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+/* -------------------------------------
+   SIDEBAR (en celular es una barra superior)
+   ------------------------------------- */
+
+.admin-layout__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.admin-layout__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.admin-layout__badge {
+    padding: 2px var(--space-sm);
+
+    background-color: var(--accent-secondary);
+    color: var(--dark-coffee-500);
+
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-layout__title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+}
+
+/* -------------------------------------
+   NAV
+   ------------------------------------- */
+
+/* Fila horizontal; si no entra, se desliza (overflow-x) */
+.admin-nav {
+    display: flex;
+    gap: var(--space-sm);
+    overflow-x: auto;
+}
+
+.admin-nav__link {
+    flex-shrink: 0;
+
+    padding: var(--space-sm) var(--space-md);
+
+    color: var(--primary-foreground);
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: var(--radius-md);
+    opacity: 0.8;
+
+    transition:
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.admin-nav__link:hover {
+    opacity: 1;
+}
+
+/* NavLink agrega "active" a la sección actual */
+.admin-nav__link.active {
+    background-color: var(--primary-foreground);
+    color: var(--primary);
+    opacity: 1;
+}
+
+.admin-layout__back {
+    color: var(--primary-foreground);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.admin-layout__back:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.admin-nav__link:focus-visible,
+.admin-layout__back:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 2px;
+}
+
+/* -------------------------------------
+   CONTENIDO
+   ------------------------------------- */
+
+.admin-layout__content {
+    flex: 1;
+    width: 100%;
+    background-color: var(--background-1);
+}
+
+/* =========================================
+   TABLET Y ESCRITORIO (min-width: 768px)
+   ========================================= */
+
+@media (min-width: 768px) {
+    /* Sidebar a la izquierda y contenido a la derecha */
+    .admin-layout {
+        flex-direction: row;
+    }
+
+    .admin-layout__sidebar {
+        width: 240px;
+        flex-shrink: 0;
+        gap: var(--space-lg);
+        padding: var(--space-lg);
+    }
+
+    .admin-layout__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Los links pasan a estar uno debajo del otro */
+    .admin-nav {
+        flex-direction: column;
+        overflow-x: visible;
+    }
+
+    /* El link "Volver" queda al final de la barra lateral */
+    .admin-layout__back {
+        margin-top: auto;
+    }
+}

@@ -1,6 +1,8 @@
 import { Routes, Route } from "react-router";
 
 import { MainLayout } from "./layouts/MainLayout";
+import { AdminLayout } from "./layouts/AdminLayout";
+
 import { HomePage } from "./pages/HomePage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { CartPage } from "./pages/CartPage";
@@ -10,11 +12,16 @@ import { OrdersPage } from "./pages/OrdersPage";
 import { OrderDetailPage } from "./pages/OrderDetailPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
+import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
+import { AdminProductsPage } from "./pages/admin/AdminProductsPage";
+import { AdminOrdersPage } from "./pages/admin/AdminOrdersPage";
+
 /* App: contiene el mapa de rutas de la aplicación */
 
 function App() {
   return (
     <Routes>
+      {/* ===== TIENDA (cliente) ===== */}
       {/* Ruta de layout (sin path): envuelve a sus hijas con Navbar + Outlet */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
@@ -30,6 +37,21 @@ function App() {
         <Route path="/orders/:id" element={<OrderDetailPage />} />
 
         {/* Comodín: cualquier URL que no coincida con las rutas anteriores */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      {/* ===== PANEL ADMIN ===== */}
+      {/* Va AFUERA de MainLayout para no heredar la Navbar de la tienda.
+          Fase 2: se protege para que solo entren usuarios con rol admin. */}
+      <Route path="/admin" element={<AdminLayout />}>
+        {/* index: lo que se muestra en /admin exacto */}
+        <Route index element={<AdminDashboardPage />} />
+
+        {/* Rutas relativas (sin "/"): products → /admin/products */}
+        <Route path="products" element={<AdminProductsPage />} />
+        <Route path="orders" element={<AdminOrdersPage />} />
+
+        {/* 404 dentro del panel: /admin/lo-que-sea mantiene el layout admin */}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

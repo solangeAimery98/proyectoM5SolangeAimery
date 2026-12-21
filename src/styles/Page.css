@@ -1,0 +1,46 @@
+/* =========================================
+   PAGE (estilos compartidos entre páginas)
+   Se reutiliza en varias páginas para no duplicar CSS.
+   Mobile-first: base para celular, @media (min-width) para pantallas grandes.
+   ========================================= */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.page__title {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--font-size-xl);
+}
+
+.page__text {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-md);
+}
+
+/* Valor dinámico destacado (por ejemplo, el id leído de la URL) */
+.page__highlight {
+    color: var(--primary);
+    font-weight: 700;
+    word-break: break-all;
+}
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+    .page {
+        gap: var(--space-md);
+        padding: var(--space-3xl) var(--space-lg);
+    }
+
+    .page__title {
+        font-size: var(--font-size-2xl);
+    }
+}

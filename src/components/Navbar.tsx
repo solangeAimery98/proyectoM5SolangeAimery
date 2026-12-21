@@ -29,8 +29,9 @@ export const Navbar = () => {
                 {/* Acciones */}
                 <div className="navbar__actions">
 
-                    {/* Carrito */}
-                    <button
+                    {/* Carrito: es un Link porque navega a otra página */}
+                    <Link
+                        to="/cart"
                         className="navbar__cart-button"
                         aria-label={`Carrito de compras: ${cartCount} productos`}
                     >
@@ -53,7 +54,7 @@ export const Navbar = () => {
                         <span className="navbar__cart-count">
                             {cartCount}
                         </span>
-                    </button>
+                    </Link>
 
                     {/* Selector de tema */}
                     <button

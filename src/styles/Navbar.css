@@ -91,6 +91,9 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
 
+    /* Ahora es un <a> (Link): quitamos el subrayado por defecto de los enlaces */
+    text-decoration: none;
+
     transition:
         background-color 0.2s ease,
         color 0.2s ease;

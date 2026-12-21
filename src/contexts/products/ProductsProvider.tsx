@@ -24,25 +24,33 @@ export const ProductsProvider = ({
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
 
-    const fetchProducts = async () => {
-        try {
-            setIsLoading(true);
-            setError("");
-
-            const products = await getProducts();
-
-            setProducts(products);
-        } catch (error) {
-            console.error("Error al obtener los productos:", error);
-
-            setError("No se pudieron cargar los productos");
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
     useEffect(() => {
+        // Evita actualizar el estado si el componente se desmontó
+        // antes de que llegue la respuesta (por ejemplo, con StrictMode).
+        let ignore = false;
+
+        // La función se define dentro del efecto y solo actualiza el estado
+        // después del await, cuando llega la respuesta de Firestore.
+        const fetchProducts = async () => {
+            try {
+                const products = await getProducts();
+
+                if (!ignore) setProducts(products);
+            } catch (error) {
+                console.error("Error al obtener los productos:", error);
+
+                if (!ignore) setError("No se pudieron cargar los productos");
+            } finally {
+                if (!ignore) setIsLoading(false);
+            }
+        };
+
         fetchProducts();
+
+        // Cleanup: se ejecuta cuando el componente se desmonta.
+        return () => {
+            ignore = true;
+        };
     }, []);
 
     const value = useMemo(

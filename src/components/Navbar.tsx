@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 import { useTheme } from "../hooks/useTheme";
 import "../styles/Navbar.css";
 
@@ -13,8 +15,8 @@ export const Navbar = () => {
         <header className="navbar">
             <div className="navbar__container">
 
-                {/* Logo */}
-                <a href="/" className="navbar__brand">
+                {/* Logo: Link navega al inicio sin recargar la página */}
+                <Link to="/" className="navbar__brand">
                     <div className="navbar__logo">
                         SA
                     </div>
@@ -22,7 +24,7 @@ export const Navbar = () => {
                     <span className="navbar__brand-name">
                         Solange Aimery
                     </span>
-                </a>
+                </Link>
 
                 {/* Acciones */}
                 <div className="navbar__actions">

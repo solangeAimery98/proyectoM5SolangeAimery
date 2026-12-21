@@ -1,0 +1,17 @@
+/* =========================================
+   MAIN LAYOUT (tienda / cliente)
+   Mobile-first: estructura base pensada para celular.
+   ========================================= */
+
+/* Ocupa todo el alto disponible de #root (que ya es flex en globals.css) */
+.main-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+/* El contenido crece para empujar cualquier pie de página hacia abajo */
+.main-layout__content {
+    flex: 1;
+    width: 100%;
+}

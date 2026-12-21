@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router";
 
-import { Navbar } from "./components/Navbar";
+import { MainLayout } from "./layouts/MainLayout";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
@@ -8,19 +8,15 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 
 function App() {
   return (
-    <>
-      {/* Provisorio: en el paso C3 la Navbar pasa a MainLayout */}
-      <Navbar />
+    <Routes>
+      {/* Ruta de layout (sin path): envuelve a sus hijas con Navbar + Outlet */}
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<HomePage />} />
 
-      <main>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-
-          {/* Comodín: cualquier URL que no coincida con las rutas anteriores */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </main>
-    </>
+        {/* Comodín: cualquier URL que no coincida con las rutas anteriores */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 

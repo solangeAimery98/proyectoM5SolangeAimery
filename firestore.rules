@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Copia de las reglas publicadas en la consola de Firebase.
+// Si se cambian acá, también hay que publicarlas allá.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ¿Inició sesión y esta ficha es suya?
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // ¿Su ficha dice que es admin?
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Productos: los ve cualquiera, los modifica solo un admin
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Fichas de usuario
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Cada persona crea solo su ficha, y siempre como customer
+      allow create: if isOwner(uid)
+        && request.resource.data.role == 'customer'
+        && request.resource.data.email == request.auth.token.email;
+
+      // Puede editar estos datos, pero nunca su rol
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['name', 'image', 'address']);
+    }
+
+    // Todo lo que no está escrito acá queda bloqueado
+  }
+}

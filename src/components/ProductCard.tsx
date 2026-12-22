@@ -1,6 +1,7 @@
 import { CATEGORIES } from "../config/categories";
 import type { Product } from "../types/Product";
 import { Button } from "./ui/Button";
+import { ButtonLink } from "./ui/ButtonLink";
 import { Card } from "./ui/Card";
 import "../styles/ProductCard.css";
 
@@ -41,6 +42,15 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           <span className="product-card__price">
             ${product.price.toLocaleString("es-AR")}
           </span>
+
+          <ButtonLink
+            to={`/products/${product.id}`}
+            variant="secondary"
+            fullWidth
+            aria-label={`Ver detalle de ${product.name}`}
+          >
+            Ver detalle
+          </ButtonLink>
 
           {/* Fase 3: se habilita cuando exista el carrito */}
           <Button fullWidth disabled>

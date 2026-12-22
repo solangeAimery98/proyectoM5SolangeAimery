@@ -15,9 +15,9 @@ export const AdminLayout = () => {
                 </div>
 
                 <nav className="admin-nav" aria-label="Navegación del panel">
-                    {/* end: Dashboard solo se activa en /admin exacto, no en /admin/products */}
+                    {/* end: Inicio solo se activa en /admin exacto, no en /admin/products */}
                     <NavLink to="/admin" end className="admin-nav__link">
-                        Dashboard
+                        Inicio
                     </NavLink>
 
                     <NavLink to="/admin/products" className="admin-nav__link">

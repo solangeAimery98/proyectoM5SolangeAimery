@@ -7,7 +7,7 @@ import "../../styles/Page.css";
 export const AdminDashboardPage = () => {
     return (
         <section className="page">
-            <PageHeader title="Dashboard" />
+            <PageHeader title="Inicio" />
 
             <p className="page__text">
                 Bienvenida al panel de administración. Desde el menú podés gestionar

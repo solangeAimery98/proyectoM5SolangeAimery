@@ -1,9 +1,7 @@
 export type OrderStatus =
     | "pending"
-    | "paid"
     | "processing"
-    | "shipped"
-    | "delivered"
+    | "completed"
     | "cancelled";
 
 export interface OrderItem {

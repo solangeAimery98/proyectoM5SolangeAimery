@@ -8,7 +8,7 @@ import { useProducts } from "../hooks/useProducts";
 import "../styles/ProductList.css";
 
 export const ProductList = () => {
-    const { products, isLoading, error } = useProducts();
+    const { products, isLoading, error, refetch } = useProducts();
 
     // Los estados se revisan en orden: cargando → error → vacío → con datos
 
@@ -21,6 +21,7 @@ export const ProductList = () => {
             <ErrorMessage
                 title="No pudimos cargar los productos"
                 message={error}
+                onRetry={refetch}
             />
         );
     }

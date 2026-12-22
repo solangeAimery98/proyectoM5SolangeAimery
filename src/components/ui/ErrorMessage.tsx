@@ -1,17 +1,20 @@
+import { Button } from "./Button";
+
 import "../../styles/ui/States.css";
 
 /* Mensaje de error reutilizable.
-   role="alert": el lector de pantalla lo anuncia de inmediato.
-   Fase 3: se agrega la prop onRetry (botón "Reintentar") junto con refetch en ProductsProvider. */
+   role="alert": el lector de pantalla lo anuncia de inmediato. */
 
 interface ErrorMessageProps {
     title?: string;
     message: string;
+    onRetry?: () => void; // si se pasa, muestra el botón "Reintentar"
 }
 
 export const ErrorMessage = ({
     title = "Algo salió mal",
     message,
+    onRetry,
 }: ErrorMessageProps) => {
     return (
         <div className="state state--error" role="alert">
@@ -37,6 +40,12 @@ export const ErrorMessage = ({
             <h2 className="state__title">{title}</h2>
 
             <p className="state__message">{message}</p>
+
+            {onRetry && (
+                <div className="state__action">
+                    <Button onClick={onRetry}>Reintentar</Button>
+                </div>
+            )}
         </div>
     );
 };

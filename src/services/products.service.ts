@@ -6,49 +6,49 @@ import {
     query,
     where,
     orderBy,
+    type DocumentSnapshot,
 } from "firebase/firestore";
 
 import { db } from "../config/firebase";
 import type { Product } from "../types/Product";
 
+// Convertir un documento de Firestore en un Product (lo usan todas las consultas)
+const mapProduct = (snapshot: DocumentSnapshot): Product => {
+    const data = snapshot.data(); //extrae todos los datos del documento
+
+    return {
+        id: snapshot.id, //le agrego el id por que no esta dentro de data
+        ...data,
+        createdAt: data?.createdAt?.toDate(), //Firestore guarda fechas como Timestamp
+        updatedAt: data?.updatedAt?.toDate(),
+    } as Product;
+};
+
 // Obtener todos los productos
 export const getProducts = async (): Promise<Product[]> => {
+    // Sin internet, getDocs no falla: devuelve una lista vacía. Por eso lanzamos el error nosotros
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
     const snapshot = await getDocs(collection(db, "products"));
 
-    return snapshot.docs.map((doc) => {
-        const data = doc.data(); //funcion de permite extraer todos los datos del document
-
-        return {
-            id: doc.id, //le agrego el id por que no esta dentro del doc.data
-            ...data,
-            createdAt: data.createdAt?.toDate(),
-            updatedAt: data.updatedAt?.toDate(),
-        } as Product;
-    });
+    return snapshot.docs.map(mapProduct);
 };
 
 // Obtener un producto por ID
 export const getProductById = async (id: string): Promise<Product | null> => {
-    const ref = doc(db, "products", id);
-
-    const snapshot = await getDoc(ref);
+    const snapshot = await getDoc(doc(db, "products", id));
 
     if (!snapshot.exists()) return null; //si no existe el producto retorna null
 
-    const data = snapshot.data();
-
-    return {
-        id: snapshot.id,
-        ...data,
-        createdAt: data.createdAt?.toDate(),
-        updatedAt: data.updatedAt?.toDate(),
-    } as Product;
+    return mapProduct(snapshot);
 };
 
 // Obtener productos por categoría ordenados por precio
 export const getProductsByCategory = async (
     categoryId: Product["categoryId"],
 ): Promise<Product[]> => {
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
     const q = query(
         collection(db, "products"), //referencia a la coleccion
         where("categoryId", "==", categoryId), //condicion
@@ -57,14 +57,5 @@ export const getProductsByCategory = async (
 
     const snapshot = await getDocs(q);
 
-    return snapshot.docs.map((doc) => { //aca uso map por que necesito transformar cada document en un Product
-        const data = doc.data();
-
-        return {
-            id: doc.id,
-            ...data,
-            createdAt: data.createdAt?.toDate(),
-            updatedAt: data.updatedAt?.toDate(),
-        } as Product;
-    });
+    return snapshot.docs.map(mapProduct);
 };

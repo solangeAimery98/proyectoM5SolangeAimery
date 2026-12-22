@@ -2,10 +2,7 @@ import { createContext } from "react";
 
 import type { ProductsContextType } from "./ProductsContext.types";
 
-/* Context */
-
-export const ProductsContext = createContext<ProductsContextType>({
-    products: [],
-    isLoading: true,
-    error: "",
-});
+// undefined: permite que useProducts avise si falta el Provider
+export const ProductsContext = createContext<ProductsContextType | undefined>(
+    undefined,
+);

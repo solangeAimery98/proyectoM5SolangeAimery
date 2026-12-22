@@ -23,6 +23,7 @@ export const ProductsProvider = ({
     const [products, setProducts] = useState<Product[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
+    const [attempt, setAttempt] = useState<number>(0); // número de intento
 
     useEffect(() => {
         // Evita actualizar el estado si el componente se desmontó
@@ -39,7 +40,7 @@ export const ProductsProvider = ({
             } catch (error) {
                 console.error("Error al obtener los productos:", error);
 
-                if (!ignore) setError("Revisá tu conexión a internet y volvé a cargar la página.");
+                if (!ignore) setError("Revisá tu conexión a internet y volvé a intentar.");
             } finally {
                 if (!ignore) setIsLoading(false);
             }
@@ -51,13 +52,18 @@ export const ProductsProvider = ({
         return () => {
             ignore = true;
         };
-    }, []);
+    }, [attempt]); // si cambia el número de intento, se vuelven a pedir
 
     const value = useMemo(
         () => ({
             products,
             isLoading,
             error,
+            refetch: () => {
+                setIsLoading(true);
+                setError("");
+                setAttempt((currentAttempt) => currentAttempt + 1);
+            },
         }),
         [products, isLoading, error],
     );

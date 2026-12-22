@@ -7,9 +7,13 @@ import {
 
 import { ProductsContext } from "./ProductsContext";
 
+import type { CategoryId } from "../../config/categories";
 import type { Product } from "../../types/Product";
 
-import { getProducts } from "../../services/products.service";
+import {
+    getProducts,
+    getProductsByCategory,
+} from "../../services/products.service";
 
 /* Provider */
 
@@ -24,6 +28,7 @@ export const ProductsProvider = ({
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string>("");
     const [attempt, setAttempt] = useState<number>(0); // número de intento
+    const [category, setCategory] = useState<CategoryId | null>(null);
 
     useEffect(() => {
         // Evita actualizar el estado si el componente se desmontó
@@ -34,7 +39,9 @@ export const ProductsProvider = ({
         // después del await, cuando llega la respuesta de Firestore.
         const fetchProducts = async () => {
             try {
-                const products = await getProducts();
+                const products = category
+                    ? await getProductsByCategory(category)
+                    : await getProducts();
 
                 if (!ignore) setProducts(products);
             } catch (error) {
@@ -52,7 +59,7 @@ export const ProductsProvider = ({
         return () => {
             ignore = true;
         };
-    }, [attempt]); // si cambia el número de intento, se vuelven a pedir
+    }, [attempt, category]); // si cambia alguno, se vuelven a pedir los productos
 
     const value = useMemo(
         () => ({
@@ -64,8 +71,17 @@ export const ProductsProvider = ({
                 setError("");
                 setAttempt((currentAttempt) => currentAttempt + 1);
             },
+            category,
+            changeCategory: (newCategory: CategoryId | null) => {
+                // Si es la misma, el efecto no se repite y quedaría cargando para siempre
+                if (newCategory === category) return;
+
+                setIsLoading(true);
+                setError("");
+                setCategory(newCategory);
+            },
         }),
-        [products, isLoading, error],
+        [products, isLoading, error, category],
     );
 
     return (

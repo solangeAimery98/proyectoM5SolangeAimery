@@ -15,10 +15,13 @@ interface AuthProviderProps {
 export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
 
     // Firebase avisa al abrir la app, al iniciar sesión y al cerrarla
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+            setError(""); // borra el aviso anterior
+
             if (!firebaseUser) {
                 setUser(null);
                 setIsLoading(false);
@@ -35,6 +38,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
                 if (profile && isStillCurrent) setUser(profile);
             } catch (error) {
                 console.error("No se pudo leer la ficha del usuario:", error);
+                setError(
+                    "No pudimos cargar tu cuenta. Revisá tu conexión y recargá la página.",
+                );
             } finally {
                 setIsLoading(false);
             }
@@ -43,11 +49,12 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         return unsubscribe; // limpieza: dejar de escuchar
     }, []);
 
-    // useMemo: el objeto solo se crea de nuevo si cambian user o isLoading
+    // useMemo: el objeto solo se crea de nuevo si cambian user, isLoading o error
     const value = useMemo<AuthContextType>(
         () => ({
             user,
             isLoading,
+            error,
             // Si algo falla, el error llega al formulario, que muestra el mensaje
             register: async (data) => {
                 setUser(await authService.registerWithEmail(data));
@@ -61,7 +68,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
             // No usa setUser: onAuthStateChanged avisa que la sesión se cerró
             logout: authService.logout,
         }),
-        [user, isLoading],
+        [user, isLoading, error],
     );
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

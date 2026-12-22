@@ -15,3 +15,13 @@
     flex: 1;
     width: 100%;
 }
+
+/* Aviso general debajo de la Navbar */
+.main-layout__alert {
+    margin: 0;
+    padding: var(--space-sm) var(--space-md);
+    background-color: var(--background-2);
+    border-bottom: 1px solid var(--danger);
+    color: var(--danger);
+    text-align: center;
+}

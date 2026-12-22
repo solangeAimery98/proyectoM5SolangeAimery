@@ -1,15 +1,14 @@
-export type categoryId = "electronica" | "libros" | "ropa" | "hogar" | "belleza";
+import type { CategoryId } from "../config/categories";
 
 export interface Product {
     id: string;
     name: string;
     price: number;
     image?: string;
-    category: string;
     description: string;
     stock: number;
 
-    categoryId: categoryId;
+    categoryId: CategoryId;
     createdAt?: Date;
     updatedAt?: Date;
 }

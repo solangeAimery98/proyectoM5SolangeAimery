@@ -1,3 +1,4 @@
+import { CATEGORIES } from "../config/categories";
 import type { Product } from "../types/Product";
 import { Button } from "./ui/Button";
 import { Card } from "./ui/Card";
@@ -8,6 +9,9 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
+  // Del id guardado ("ropa") al nombre visible ("Ropa")
+  const categoryName = CATEGORIES[product.categoryId];
+
   return (
     <Card as="article" interactive className="product-card">
       {/* Imagen del producto */}
@@ -20,14 +24,14 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           />
         ) : (
           <div className="product-card__image-placeholder">
-            <span>{product.category}</span>
+            <span>{categoryName}</span>
           </div>
         )}
       </div>
 
       {/* Información del producto */}
       <div className="product-card__content">
-        <span className="product-card__category">{product.category}</span>
+        <span className="product-card__category">{categoryName}</span>
 
         <h2 className="product-card__title">{product.name}</h2>
 

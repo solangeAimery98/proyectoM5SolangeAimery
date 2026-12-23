@@ -17,6 +17,7 @@ import { OrderDetailPage } from "./pages/OrderDetailPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
+import { AdminProductFormPage } from "./pages/admin/AdminProductFormPage";
 import { AdminProductsPage } from "./pages/admin/AdminProductsPage";
 import { AdminOrdersPage } from "./pages/admin/AdminOrdersPage";
 
@@ -61,6 +62,8 @@ function App() {
 
           {/* Rutas relativas (sin "/"): products → /admin/products */}
           <Route path="products" element={<AdminProductsPage />} />
+          <Route path="products/new" element={<AdminProductFormPage />} />
+          <Route path="products/:id/edit" element={<AdminProductFormPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
 
           {/* 404 dentro del panel: /admin/lo-que-sea mantiene el layout admin */}

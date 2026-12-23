@@ -1,0 +1,19 @@
+/* =========================================
+   PRODUCT FORM
+   Los campos usan los estilos de ui/FormField.css.
+   ========================================= */
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    width: 100%;
+    max-width: 600px;
+}
+
+.product-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}

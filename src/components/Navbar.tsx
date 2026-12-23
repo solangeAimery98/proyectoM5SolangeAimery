@@ -4,6 +4,7 @@ import { Link, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
 import { useTheme } from "../hooks/useTheme";
+import { MiniCart } from "./MiniCart";
 import "../styles/Navbar.css";
 
 export const Navbar = () => {
@@ -14,6 +15,7 @@ export const Navbar = () => {
 
     // Estado local: solo la Navbar necesita saber si el menú mobile está abierto
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isCartOpen, setIsCartOpen] = useState(false); // mini carrito (desktop)
 
     const isDark = theme === "dark";
 
@@ -21,9 +23,14 @@ export const Navbar = () => {
         setIsMenuOpen((currentValue) => !currentValue);
     };
 
-    // Al navegar cerramos el menú para que no tape la página nueva
+    const toggleCart = () => {
+        setIsCartOpen((currentValue) => !currentValue);
+    };
+
+    // Al navegar cerramos el menú y el mini carrito para que no tapen la página nueva
     const closeMenu = () => {
         setIsMenuOpen(false);
+        setIsCartOpen(false);
     };
 
     const handleLogout = async () => {
@@ -38,6 +45,32 @@ export const Navbar = () => {
             console.error("No se pudo cerrar la sesión:", error);
         }
     };
+
+    // Mismo dibujo para el link (celular) y el botón (desktop)
+    const cartLabel = `Carrito de compras: ${count} productos`;
+    const cartIcon = (
+        <>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+
+            <span className="navbar__cart-count">
+                {count}
+            </span>
+        </>
+    );
 
     return (
         <header className="navbar">
@@ -158,33 +191,30 @@ export const Navbar = () => {
                 {/* Acciones */}
                 <div className="navbar__actions">
 
-                    {/* Carrito: es un NavLink porque navega a otra página y se resalta en /cart */}
+                    {/* Carrito en celular: link directo a la página */}
                     <NavLink
                         to="/cart"
-                        className="navbar__cart-button"
+                        className="navbar__cart-button navbar__cart-button--mobile"
                         onClick={closeMenu}
-                        aria-label={`Carrito de compras: ${count} productos`}
+                        aria-label={cartLabel}
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="23"
-                            height="23"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <circle cx="9" cy="21" r="1" />
-                            <circle cx="20" cy="21" r="1" />
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-                        </svg>
-
-                        <span className="navbar__cart-count">
-                            {count}
-                        </span>
+                        {cartIcon}
                     </NavLink>
+
+                    {/* Carrito en desktop: botón que abre el resumen */}
+                    <div className="navbar__cart-desktop">
+                        <button
+                            type="button"
+                            className="navbar__cart-button"
+                            onClick={toggleCart}
+                            aria-expanded={isCartOpen}
+                            aria-label={cartLabel}
+                        >
+                            {cartIcon}
+                        </button>
+
+                        {isCartOpen && <MiniCart onClose={closeMenu} />}
+                    </div>
 
                     {/* Selector de tema: es un botón porque hace una acción en la misma página */}
                     <button

@@ -210,6 +210,11 @@
     background-color: var(--background-3);
 }
 
+/* Celular: el botón que abre el mini carrito no se ve */
+.navbar__cart-desktop {
+    display: none;
+}
+
 /* Estamos en /cart */
 .navbar__cart-button.active {
     background-color: var(--background-3);
@@ -308,6 +313,16 @@
 
     .navbar__brand-name {
         font-size: var(--font-size-md);
+    }
+
+    /* El carrito pasa de ser un link a un botón que abre el resumen */
+    .navbar__cart-button--mobile {
+        display: none;
+    }
+
+    .navbar__cart-desktop {
+        display: block;
+        position: relative; /* el panel se ubica respecto de este contenedor */
     }
 
     /* El menú siempre visible, en el centro de la barra */

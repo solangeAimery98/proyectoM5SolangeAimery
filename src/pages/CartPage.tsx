@@ -65,6 +65,10 @@ export const CartPage = () => {
                     <p className="cart-page__total">
                         Total: ${total.toLocaleString("es-AR")}
                     </p>
+
+                    <ButtonLink to="/checkout" className="cart-page__checkout">
+                        Finalizar compra
+                    </ButtonLink>
                 </>
             )}
         </section>

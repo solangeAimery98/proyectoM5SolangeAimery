@@ -16,3 +16,10 @@
     font-weight: 700;
     text-align: right;
 }
+
+/* Tablet en adelante: el botón deja de ocupar todo el ancho */
+@media (min-width: 768px) {
+    .cart-page__checkout {
+        align-self: flex-end;
+    }
+}

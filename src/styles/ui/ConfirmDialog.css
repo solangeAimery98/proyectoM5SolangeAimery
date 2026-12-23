@@ -1,0 +1,45 @@
+/* =========================================
+   CONFIRM DIALOG
+   ========================================= */
+
+.confirm-dialog {
+    width: calc(100% - 2 * var(--space-md)); /* deja aire a los costados en celular */
+    max-width: 420px;
+    margin: auto; /* centrada */
+    padding: var(--space-lg);
+
+    background-color: var(--background-1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    color: var(--foreground);
+}
+
+/* La capa oscura que tapa la página */
+.confirm-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.confirm-dialog__title {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-lg);
+}
+
+.confirm-dialog__message {
+    margin: 0;
+    color: var(--muted);
+}
+
+.confirm-dialog__error {
+    margin: var(--space-md) 0 0;
+    color: var(--danger);
+}
+
+.confirm-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+
+    margin-top: var(--space-lg);
+}

@@ -1,6 +1,6 @@
 import { CATEGORIES } from "../config/categories";
 import type { Product } from "../types/Product";
-import { Button } from "./ui/Button";
+import { AddToCartButton } from "./AddToCartButton";
 import { ButtonLink } from "./ui/ButtonLink";
 import { Card } from "./ui/Card";
 import "../styles/ProductCard.css";
@@ -52,10 +52,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
             Ver detalle
           </ButtonLink>
 
-          {/* Fase 3: se habilita cuando exista el carrito */}
-          <Button fullWidth disabled>
-            Agregar al carrito
-          </Button>
+          <AddToCartButton product={product} />
         </div>
       </div>
     </Card>

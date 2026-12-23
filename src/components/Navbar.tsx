@@ -2,19 +2,18 @@ import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 
 import { useAuth } from "../hooks/useAuth";
+import { useCart } from "../hooks/useCart";
 import { useTheme } from "../hooks/useTheme";
 import "../styles/Navbar.css";
 
 export const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
     const { user, isLoading, logout } = useAuth();
+    const { count } = useCart(); // unidades en total
     const navigate = useNavigate();
 
     // Estado local: solo la Navbar necesita saber si el menú mobile está abierto
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-    // Cantidad provisoria de productos en el carrito (Fase 3: vendrá del CartContext)
-    const cartCount = 0;
 
     const isDark = theme === "dark";
 
@@ -164,7 +163,7 @@ export const Navbar = () => {
                         to="/cart"
                         className="navbar__cart-button"
                         onClick={closeMenu}
-                        aria-label={`Carrito de compras: ${cartCount} productos`}
+                        aria-label={`Carrito de compras: ${count} productos`}
                     >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -183,7 +182,7 @@ export const Navbar = () => {
                         </svg>
 
                         <span className="navbar__cart-count">
-                            {cartCount}
+                            {count}
                         </span>
                     </NavLink>
 

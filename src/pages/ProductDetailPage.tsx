@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
-import { Button } from "../components/ui/Button";
+import { AddToCartButton } from "../components/AddToCartButton";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorMessage } from "../components/ui/ErrorMessage";
@@ -111,8 +111,7 @@ export const ProductDetailPage = () => {
                                 : "Sin stock"}
                         </p>
 
-                        {/* Se habilita en el paso 3.4, con el carrito */}
-                        <Button disabled>Agregar al carrito</Button>
+                        <AddToCartButton product={product} />
                     </div>
                 </article>
             )}

@@ -1,0 +1,18 @@
+/* =========================================
+   CART PAGE
+   Cada fila tiene sus estilos en CartItemRow.css.
+   ========================================= */
+
+.cart-page__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cart-page__total {
+    margin: var(--space-md) 0 0;
+
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    text-align: right;
+}

@@ -1,0 +1,84 @@
+/* =========================================
+   CART ITEM ROW
+   Mobile-first: foto y datos lado a lado, subtotal abajo;
+   en pantallas grandes, el subtotal pasa a la derecha.
+   ========================================= */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr; /* foto fija, datos en el resto */
+    gap: var(--space-md);
+
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item__image-container {
+    width: 80px;
+    height: 80px;
+    overflow: hidden; /* recorta la imagen en las esquinas redondeadas */
+
+    background-color: var(--background-2);
+    border-radius: var(--radius-md);
+}
+
+.cart-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cart-item__name {
+    margin: 0;
+    font-size: var(--font-size-md);
+}
+
+.cart-item__price {
+    margin: 0 0 var(--space-sm);
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+}
+
+.cart-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.cart-item__quantity-button {
+    width: 44px;
+    padding: 0;
+}
+
+.cart-item__quantity {
+    min-width: 24px;
+    text-align: center;
+}
+
+.cart-item__subtotal {
+    grid-column: 1 / -1; /* ocupa todo el ancho */
+    margin: 0;
+
+    color: var(--primary);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Tablet en adelante */
+@media (min-width: 768px) {
+    .cart-item {
+        grid-template-columns: 120px 1fr auto;
+        align-items: center;
+    }
+
+    .cart-item__image-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .cart-item__subtotal {
+        grid-column: auto;
+        font-size: var(--font-size-lg);
+    }
+}

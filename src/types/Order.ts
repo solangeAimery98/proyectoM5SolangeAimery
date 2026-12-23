@@ -15,6 +15,7 @@ export interface OrderItem {
 export interface Order {
     id: string;
     userId: string;
+    userEmail?: string; // las primeras órdenes se crearon sin este dato
     items: OrderItem[];
     total: number;
     status: OrderStatus;

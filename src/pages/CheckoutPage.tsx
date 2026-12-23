@@ -34,7 +34,7 @@ export const CheckoutPage = () => {
         setSubmitError("");
 
         try {
-            const orderId = await createOrder(user.uid, items, total);
+            const orderId = await createOrder(user, items, total);
 
             // Recién ahora: si la orden falla, el carrito queda como estaba
             clearCart();

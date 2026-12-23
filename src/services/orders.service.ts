@@ -2,19 +2,25 @@ import {
     addDoc,
     collection,
     doc,
+    limit,
     onSnapshot,
     orderBy,
     query,
     serverTimestamp,
+    updateDoc,
     where,
     type DocumentSnapshot,
+    type Query,
 } from "firebase/firestore";
 
 import { db } from "../config/firebase";
 import type { CartItem } from "../types/CartItem";
 import type { Order, OrderItem, OrderStatus } from "../types/Order";
+import type { User } from "../types/User";
 
 /* Órdenes en Firestore: un documento por compra, en orders/{id} */
+
+const ADMIN_ORDERS_LIMIT = 50; // cuántas órdenes ve el admin como máximo
 
 // Convertir un documento de Firestore en una Order
 const mapOrder = (snapshot: DocumentSnapshot): Order => {
@@ -30,7 +36,7 @@ const mapOrder = (snapshot: DocumentSnapshot): Order => {
 
 // Crear una orden con los productos del carrito. Devuelve el id que le asigna Firestore
 export const createOrder = async (
-    uid: string,
+    user: User,
     cartItems: CartItem[],
     total: number,
 ): Promise<string> => {
@@ -49,7 +55,8 @@ export const createOrder = async (
     const status: OrderStatus = "pending"; // toda orden empieza pendiente
 
     const orderRef = await addDoc(collection(db, "orders"), {
-        userId: uid,
+        userId: user.uid,
+        userEmail: user.email,
         items,
         total,
         status,
@@ -58,6 +65,27 @@ export const createOrder = async (
     });
 
     return orderRef.id;
+};
+
+// Escuchar una consulta de órdenes (la usan las dos funciones de abajo)
+const listenOrders = (
+    q: Query,
+    onChange: (orders: Order[]) => void,
+    onError: (error: Error) => void,
+) => {
+    return onSnapshot(
+        q,
+        (snapshot) => {
+            // Vacío y desde la memoria local: no hay conexión, no es que no haya órdenes
+            if (snapshot.empty && snapshot.metadata.fromCache) {
+                onError(new Error("Sin conexión a internet"));
+                return;
+            }
+
+            onChange(snapshot.docs.map(mapOrder));
+        },
+        onError,
+    );
 };
 
 // Escuchar las órdenes de un usuario, de la más nueva a la más vieja.
@@ -73,19 +101,27 @@ export const listenUserOrders = (
         orderBy("createdAt", "desc"),
     );
 
-    return onSnapshot(
-        q,
-        (snapshot) => {
-            // Vacío y desde la memoria local: no hay conexión, no es que no haya órdenes
-            if (snapshot.empty && snapshot.metadata.fromCache) {
-                onError(new Error("Sin conexión a internet"));
-                return;
-            }
+    return listenOrders(q, onChange, onError);
+};
 
-            onChange(snapshot.docs.map(mapOrder));
-        },
-        onError,
+// Solo admin: escuchar las últimas órdenes de todos los usuarios.
+// status null: todas. Devuelve la función para dejar de escuchar
+export const listenAllOrders = (
+    status: OrderStatus | null,
+    onChange: (orders: Order[]) => void,
+    onError: (error: Error) => void,
+) => {
+    // Lista de filtros: uno si eligió un estado, ninguno si quiere ver todas
+    const filters = status ? [where("status", "==", status)] : [];
+
+    const q = query(
+        collection(db, "orders"),
+        ...filters,
+        orderBy("createdAt", "desc"),
+        limit(ADMIN_ORDERS_LIMIT),
     );
+
+    return listenOrders(q, onChange, onError);
 };
 
 // Escuchar una orden (null si no existe o es de otra persona).
@@ -112,4 +148,18 @@ export const listenOrder = (
             else onError(error);
         },
     );
+};
+
+// Solo admin: cambiar el estado de una orden
+export const updateOrderStatus = async (
+    id: string,
+    status: OrderStatus,
+): Promise<void> => {
+    // Sin internet, updateDoc no falla: queda esperando. Por eso lanzamos el error nosotros
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
+    await updateDoc(doc(db, "orders", id), {
+        status,
+        updatedAt: serverTimestamp(),
+    });
 };

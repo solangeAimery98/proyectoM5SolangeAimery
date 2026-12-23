@@ -51,8 +51,10 @@ service cloud.firestore {
       allow create: if isOwner(request.resource.data.userId)
         && request.resource.data.status == 'pending';
 
-      // Cambiar el estado es tarea de un admin
-      allow update: if isAdmin();
+      // Un admin puede cambiar el estado, pero nunca los productos ni el total
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'updatedAt']);
     }
 
     // Todo lo que no está escrito acá queda bloqueado

@@ -1,26 +1,107 @@
+import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
+import { OrderStatusBadge } from "../components/OrderStatusBadge";
+import { ButtonLink } from "../components/ui/ButtonLink";
+import { EmptyState } from "../components/ui/EmptyState";
+import { ErrorMessage } from "../components/ui/ErrorMessage";
 import { PageHeader } from "../components/ui/PageHeader";
+import { Spinner } from "../components/ui/Spinner";
+import { listenOrder } from "../services/orders.service";
+import type { Order } from "../types/Order";
 
 import "../styles/Page.css";
+import "../styles/OrderDetailPage.css";
 
 /* Detalle de una orden: la ruta es /orders/:id */
 
 export const OrderDetailPage = () => {
-    // Mismo patrón que ProductDetailPage: el id viene de la URL.
-    const { id } = useParams();
+    const { id } = useParams(); // el id viene de la URL
+
+    const [order, setOrder] = useState<Order | null>(null);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [attempt, setAttempt] = useState(0); // número de intento
+
+    useEffect(() => {
+        if (!id) return; // TypeScript: id podría ser undefined
+
+        const unsubscribe = listenOrder(
+            id,
+            (newOrder) => {
+                // Corre al principio y cada vez que cambia la orden
+                setOrder(newOrder);
+                setError("");
+                setIsLoading(false);
+            },
+            (error) => {
+                console.error("Error al leer la orden:", error);
+                setError("Revisá tu conexión a internet y volvé a intentar.");
+                setIsLoading(false);
+            },
+        );
+
+        return unsubscribe; // al salir de la página, deja de escuchar
+    }, [id, attempt]);
+
+    const handleRetry = () => {
+        setIsLoading(true);
+        setError("");
+        setAttempt((currentAttempt) => currentAttempt + 1);
+    };
+
+    const isReady = !isLoading && !error;
 
     return (
         <section className="page">
             <PageHeader title="Detalle de la orden" />
 
-            <p className="page__text">
-                Orden: <span className="page__highlight">{id}</span>
-            </p>
+            {isLoading && <Spinner label="Cargando la orden..." />}
 
-            <p className="page__text">
-                En la Fase 4 vamos a traer esta orden desde Firestore.
-            </p>
+            {error && (
+                <ErrorMessage
+                    title="No pudimos cargar la orden"
+                    message={error}
+                    onRetry={handleRetry}
+                />
+            )}
+
+            {isReady && !order && (
+                <EmptyState
+                    title="No encontramos esta orden"
+                    action={<ButtonLink to="/orders">Ver mis órdenes</ButtonLink>}
+                />
+            )}
+
+            {isReady && order && (
+                <div className="order-detail">
+                    <p className="order-detail__info">
+                        {order.createdAt.toLocaleDateString("es-AR")}
+                        <OrderStatusBadge status={order.status} />
+                    </p>
+
+                    <ul className="order-detail__list">
+                        {order.items.map((item) => (
+                            <li key={item.productId} className="order-detail__item">
+                                <span>
+                                    {item.quantity} × {item.name}
+                                </span>
+                                <span>
+                                    ${(item.price * item.quantity).toLocaleString("es-AR")}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <p className="order-detail__total">
+                        Total: ${order.total.toLocaleString("es-AR")}
+                    </p>
+
+                    <ButtonLink to="/orders" variant="secondary" fullWidth>
+                        Ver mis órdenes
+                    </ButtonLink>
+                </div>
+            )}
         </section>
     );
 };

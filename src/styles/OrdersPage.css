@@ -1,0 +1,44 @@
+/* =========================================
+   ORDERS PAGE
+   Mobile-first: los datos se acomodan en varias líneas si no entran.
+   ========================================= */
+
+.orders__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.orders__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Celular: los datos ocupan una línea entera; estado y botón van abajo */
+.orders__info {
+    flex-basis: 100%;
+}
+
+.orders__date {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+}
+
+.orders__total {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+/* Tablet en adelante: todo en una línea, con el estado y el botón a la derecha */
+@media (min-width: 768px) {
+    .orders__info {
+        flex: 1;
+    }
+}

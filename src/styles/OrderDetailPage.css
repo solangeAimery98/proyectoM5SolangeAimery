@@ -1,0 +1,45 @@
+/* =========================================
+   ORDER DETAIL PAGE
+   Mobile-first: una sola columna, angosta en pantallas grandes.
+   ========================================= */
+
+.order-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    width: 100%;
+    max-width: 600px;
+}
+
+.order-detail__info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    margin: 0;
+    color: var(--muted);
+}
+
+.order-detail__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-detail__item {
+    display: flex;
+    justify-content: space-between; /* nombre a la izquierda, precio a la derecha */
+    gap: var(--space-md);
+
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.order-detail__total {
+    margin: 0;
+
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    text-align: right;
+}

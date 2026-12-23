@@ -38,6 +38,11 @@ service cloud.firestore {
              .hasOnly(['name', 'image', 'address']);
     }
 
+    // Carritos: cada persona lee y modifica solo el suyo
+    match /carts/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
     // Todo lo que no está escrito acá queda bloqueado
   }
 }

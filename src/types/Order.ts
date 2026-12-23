@@ -16,7 +16,6 @@ export interface Order {
     id: string;
     userId: string;
     items: OrderItem[];
-    subtotal: number;
     total: number;
     status: OrderStatus;
     createdAt: Date;

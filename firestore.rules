@@ -43,6 +43,18 @@ service cloud.firestore {
       allow read, write: if isOwner(uid);
     }
 
+    // Órdenes: son comprobantes, así que nadie puede borrarlas
+    match /orders/{orderId} {
+      allow read: if isAdmin() || isOwner(resource.data.userId);
+
+      // Cada persona crea órdenes solo a su nombre, y siempre pendientes
+      allow create: if isOwner(request.resource.data.userId)
+        && request.resource.data.status == 'pending';
+
+      // Cambiar el estado es tarea de un admin
+      allow update: if isAdmin();
+    }
+
     // Todo lo que no está escrito acá queda bloqueado
   }
 }

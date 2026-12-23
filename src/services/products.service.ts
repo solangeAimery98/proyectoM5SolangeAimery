@@ -1,8 +1,12 @@
 import {
+    addDoc,
     collection,
+    deleteDoc,
     getDocs,
     doc,
     getDoc,
+    serverTimestamp,
+    updateDoc,
     query,
     where,
     orderBy,
@@ -10,7 +14,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../config/firebase";
-import type { Product } from "../types/Product";
+import type { Product, ProductData } from "../types/Product";
 
 // Convertir un documento de Firestore en un Product (lo usan todas las consultas)
 const mapProduct = (snapshot: DocumentSnapshot): Product => {
@@ -58,4 +62,35 @@ export const getProductsByCategory = async (
     const snapshot = await getDocs(q);
 
     return snapshot.docs.map(mapProduct);
+};
+
+/* Solo admin: las reglas de Firestore rechazan a cualquier otro usuario.
+   Sin internet estas funciones quedan esperando, por eso lanzamos el error nosotros. */
+
+// Crear un producto
+export const createProduct = async (data: ProductData): Promise<void> => {
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
+    await addDoc(collection(db, "products"), {
+        ...data,
+        createdAt: serverTimestamp(), // fecha del servidor, no de la compu del usuario
+        updatedAt: serverTimestamp(),
+    });
+};
+
+// Editar un producto: cambia solo estos datos y conserva el resto (por ejemplo, la foto)
+export const updateProduct = async (id: string, data: ProductData): Promise<void> => {
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
+    await updateDoc(doc(db, "products", id), {
+        ...data,
+        updatedAt: serverTimestamp(),
+    });
+};
+
+// Borrar un producto
+export const deleteProduct = async (id: string): Promise<void> => {
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
+    await deleteDoc(doc(db, "products", id));
 };

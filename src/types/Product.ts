@@ -12,3 +12,9 @@ export interface Product {
     createdAt?: Date;
     updatedAt?: Date;
 }
+
+// Los datos que completa el admin en el formulario
+export type ProductData = Pick<
+    Product,
+    "name" | "description" | "price" | "stock" | "categoryId"
+>;

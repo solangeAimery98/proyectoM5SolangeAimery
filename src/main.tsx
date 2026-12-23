@@ -6,6 +6,7 @@ import App from "./App";
 
 import { ThemeProvider } from "./contexts/ThemeProvider";
 import { AuthProvider } from "./contexts/auth/AuthProvider";
+import { CartProvider } from "./contexts/cart/CartProvider";
 import { ProductsProvider } from "./contexts/products/ProductsProvider";
 
 import "./styles/globals.css";
@@ -16,9 +17,12 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <ProductsProvider>
-            <App />
-          </ProductsProvider>
+          {/* CartProvider va dentro de AuthProvider porque necesita saber quién es el usuario */}
+          <CartProvider>
+            <ProductsProvider>
+              <App />
+            </ProductsProvider>
+          </CartProvider>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

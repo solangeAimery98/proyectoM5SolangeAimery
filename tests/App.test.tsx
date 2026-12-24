@@ -8,9 +8,14 @@ import {
     createOrder,
     listenAllOrders,
     listenOrder,
+    listenUserOrders,
     updateOrderStatus,
 } from "../src/services/orders.service";
-import { getProducts } from "../src/services/products.service";
+import {
+    getProductById,
+    getProducts,
+    getProductsByCategory,
+} from "../src/services/products.service";
 import type { Order } from "../src/types/Order";
 import { admin, ana, mochila, zapatillas } from "./data";
 import { renderWithProviders } from "./renderWithProviders";
@@ -80,7 +85,7 @@ describe("compra completa", () => {
         expect(
             await screen.findByRole("heading", { name: "Detalle de la orden" }),
         ).toBeInTheDocument();
-        expect(screen.getByText("Pendiente")).toBeInTheDocument();
+        expect(await screen.findByText("Pendiente")).toBeInTheDocument();
         expect(createOrder).toHaveBeenCalledExactlyOnceWith(
             ana,
             [
@@ -134,6 +139,73 @@ describe("catálogo", () => {
         await user.type(search, "heladera");
 
         expect(await screen.findByText("No encontramos productos")).toBeInTheDocument();
+    });
+});
+
+describe("catálogo: categoría y detalle", () => {
+    it("filtra por categoría", async () => {
+        const user = userEvent.setup();
+        vi.mocked(getProductsByCategory).mockResolvedValue([zapatillas]);
+        renderWithProviders(<App />);
+        await screen.findByRole("heading", { name: "Mochila" });
+
+        await user.click(screen.getByRole("button", { name: "Ropa" }));
+
+        expect(await screen.findByRole("heading", { name: "Zapatillas" })).toBeInTheDocument();
+        expect(screen.queryByRole("heading", { name: "Mochila" })).not.toBeInTheDocument();
+        expect(getProductsByCategory).toHaveBeenCalledWith("ropa");
+    });
+
+    it("muestra el detalle de un producto", async () => {
+        vi.mocked(getProductById).mockResolvedValue(mochila);
+        renderWithProviders(<App />, { path: "/products/mochila" });
+
+        expect(await screen.findByRole("heading", { name: "Mochila" })).toBeInTheDocument();
+        expect(screen.getByText("Stock disponible: 3")).toBeInTheDocument();
+    });
+
+    it("avisa si el producto no existe", async () => {
+        vi.mocked(getProductById).mockResolvedValue(null);
+        renderWithProviders(<App />, { path: "/products/no-existe" });
+
+        expect(await screen.findByText("No encontramos este producto")).toBeInTheDocument();
+    });
+});
+
+describe("mis órdenes", () => {
+    it("muestra las compras del usuario", async () => {
+        vi.mocked(listenUserOrders).mockImplementation((_uid, onChange) => {
+            onChange([order]);
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: ana, path: "/orders" });
+
+        expect(await screen.findByText("$170.000")).toBeInTheDocument();
+        expect(listenUserOrders).toHaveBeenCalledWith(
+            "ana",
+            expect.any(Function),
+            expect.any(Function),
+        );
+    });
+
+    it("si falla, avisa y permite reintentar", async () => {
+        const user = userEvent.setup();
+        vi.mocked(listenUserOrders).mockImplementationOnce((_uid, _onChange, onError) => {
+            onError(new Error("Sin conexión"));
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: ana, path: "/orders" });
+        await screen.findByText("No pudimos cargar tus órdenes");
+
+        vi.mocked(listenUserOrders).mockImplementation((_uid, onChange) => {
+            onChange([]);
+            return () => {};
+        });
+        await user.click(screen.getByRole("button", { name: "Reintentar" }));
+
+        expect(
+            await screen.findByText("Todavía no hiciste ninguna compra"),
+        ).toBeInTheDocument();
     });
 });
 

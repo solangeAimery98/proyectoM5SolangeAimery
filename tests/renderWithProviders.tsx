@@ -5,6 +5,7 @@ import { vi } from "vitest";
 
 import { AuthContext } from "../src/contexts/auth/AuthContext";
 import { CartProvider } from "../src/contexts/cart/CartProvider";
+import type { AuthContextType } from "../src/contexts/auth/AuthContext.types";
 import { ProductsProvider } from "../src/contexts/products/ProductsProvider";
 import { ThemeProvider } from "../src/contexts/ThemeProvider";
 import type { User } from "../src/types/User";
@@ -16,11 +17,12 @@ interface Options {
     user?: User | null; // null: nadie inició sesión
     isAuthLoading?: boolean;
     path?: string;
+    auth?: Partial<AuthContextType>; // para comprobar login, register, etc.
 }
 
 export const renderWithProviders = (
     ui: ReactNode,
-    { user = null, isAuthLoading = false, path = "/" }: Options = {},
+    { user = null, isAuthLoading = false, path = "/", auth = {} }: Options = {},
 ) =>
     render(
         // MemoryRouter: un router para tests, sin la barra de direcciones
@@ -35,6 +37,7 @@ export const renderWithProviders = (
                         login: vi.fn(),
                         loginWithGoogle: vi.fn(),
                         logout: vi.fn(),
+                        ...auth,
                     }}
                 >
                     <CartProvider>

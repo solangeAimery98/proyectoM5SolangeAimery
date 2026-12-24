@@ -8,5 +8,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom', // simula un navegador
     setupFiles: './tests/setup.ts',
+    coverage: {
+      include: ['src/**/*.{ts,tsx}', 'api/**/*.ts'], // también lo que ningún test usa
+    },
   },
 })

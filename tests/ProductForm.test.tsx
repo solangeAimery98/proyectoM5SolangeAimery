@@ -1,0 +1,110 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ProductForm } from "../src/components/ProductForm";
+import { getProducts } from "../src/services/products.service";
+import { mochila } from "./data";
+import { renderWithProviders } from "./renderWithProviders";
+
+vi.mock("../src/services/products.service");
+
+const onSubmit = vi.fn();
+const photo = new File(["foto"], "taza.png", { type: "image/png" });
+
+beforeEach(() => {
+    vi.resetAllMocks();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(getProducts).mockResolvedValue([]);
+    URL.createObjectURL = () => "blob:foto"; // jsdom no la trae
+});
+
+// applyAccept false: permite elegir cualquier archivo, para probar nuestra validación
+const setup = () => userEvent.setup({ applyAccept: false });
+
+const fillForm = async (user: ReturnType<typeof setup>) => {
+    await user.type(screen.getByLabelText("Nombre"), "  Taza  ");
+    await user.type(screen.getByLabelText("Descripción"), "De cerámica");
+    await user.selectOptions(screen.getByLabelText("Categoría"), "hogar");
+    await user.type(screen.getByLabelText("Precio"), "5000");
+    await user.type(screen.getByLabelText("Stock"), "12");
+};
+
+describe("ProductForm", () => {
+    it("vacío, muestra los errores recién al enviar y no guarda", async () => {
+        const user = setup();
+        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+        expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole("button", { name: "Crear producto" }));
+
+        expect(screen.getAllByRole("alert")).toHaveLength(5); // uno por campo obligatorio
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it("entrega los datos sin espacios de más, con precio y stock como números", async () => {
+        const user = setup();
+        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+
+        await fillForm(user);
+        await user.click(screen.getByRole("button", { name: "Crear producto" }));
+
+        expect(onSubmit).toHaveBeenCalledWith(
+            {
+                name: "Taza",
+                description: "De cerámica",
+                categoryId: "hogar",
+                price: 5000,
+                stock: 12,
+            },
+            null, // no eligió foto
+        );
+    });
+
+    it("al editar, arranca con los datos del producto", () => {
+        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+
+        expect(screen.getByLabelText("Nombre")).toHaveValue("Mochila");
+        expect(screen.getByLabelText("Precio")).toHaveValue(50000);
+        expect(screen.getByLabelText("Categoría")).toHaveValue("accesorios");
+        expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeInTheDocument();
+    });
+
+    it("con una foto válida, la muestra y la entrega", async () => {
+        const user = setup();
+        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+
+        await user.upload(screen.getByLabelText("Foto (opcional)"), photo);
+        expect(screen.getByAltText("Vista previa de la foto")).toBeInTheDocument();
+        await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+        expect(onSubmit).toHaveBeenCalledWith(expect.anything(), photo);
+    });
+
+    it("rechaza un archivo que no es una foto", async () => {
+        const user = setup();
+        const pdf = new File(["texto"], "lista.pdf", { type: "application/pdf" });
+        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+
+        await user.upload(screen.getByLabelText("Foto (opcional)"), pdf);
+        await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+        expect(screen.getByRole("alert")).toHaveTextContent("JPG, PNG o WebP");
+        expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it("si falla el guardado, avisa y conserva lo escrito", async () => {
+        const user = setup();
+        onSubmit.mockRejectedValue(new Error("Sin conexión"));
+        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+
+        await fillForm(user);
+        await user.click(screen.getByRole("button", { name: "Crear producto" }));
+
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "No pudimos guardar el producto",
+        );
+        expect(screen.getByLabelText("Precio")).toHaveValue(5000);
+        expect(screen.getByRole("button", { name: "Crear producto" })).toBeEnabled();
+    });
+});

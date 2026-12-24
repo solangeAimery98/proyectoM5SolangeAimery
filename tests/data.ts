@@ -34,3 +34,10 @@ export const juan: User = {
     email: "juan@mail.com",
     role: "customer",
 };
+
+export const admin: User = {
+    uid: "sol",
+    name: "Sol",
+    email: "sol@mail.com",
+    role: "admin",
+};

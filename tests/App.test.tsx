@@ -1,0 +1,155 @@
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import App from "../src/App";
+import { getCart, saveCart } from "../src/services/cart.service";
+import {
+    createOrder,
+    listenAllOrders,
+    listenOrder,
+    updateOrderStatus,
+} from "../src/services/orders.service";
+import { getProducts } from "../src/services/products.service";
+import type { Order } from "../src/types/Order";
+import { admin, ana, mochila, zapatillas } from "./data";
+import { renderWithProviders } from "./renderWithProviders";
+
+/* Tests de integración: la App completa, con sus rutas, providers y páginas reales.
+   Lo único falso es lo que habla con Firestore. */
+
+vi.mock("../src/services/cart.service");
+vi.mock("../src/services/orders.service");
+vi.mock("../src/services/products.service");
+
+const order: Order = {
+    id: "orden-1",
+    userId: "ana",
+    userEmail: "ana@mail.com",
+    items: [
+        { productId: "mochila", name: "Mochila", price: 50000, quantity: 2 },
+        { productId: "zapatillas", name: "Zapatillas", price: 70000, quantity: 1 },
+    ],
+    total: 170000,
+    status: "pending",
+    createdAt: new Date(2026, 11, 24),
+    updatedAt: new Date(2026, 11, 24),
+};
+
+beforeEach(() => {
+    vi.resetAllMocks();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    vi.mocked(getProducts).mockResolvedValue([mochila, zapatillas]);
+    vi.mocked(getCart).mockResolvedValue([]);
+    vi.mocked(saveCart).mockResolvedValue();
+});
+
+describe("compra completa", () => {
+    it("agrega productos, confirma la compra y muestra la orden", async () => {
+        const user = userEvent.setup();
+        vi.mocked(createOrder).mockResolvedValue("orden-1");
+        vi.mocked(listenOrder).mockImplementation((_id, onChange) => {
+            onChange(order);
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: ana });
+
+        // 1. En la tienda, agrega dos productos
+        await user.click(
+            await screen.findByRole("button", { name: "Agregar al carrito: Mochila" }),
+        );
+        await user.click(
+            screen.getByRole("button", { name: "Agregar al carrito: Zapatillas" }),
+        );
+
+        // 2. En el carrito, suma otra mochila
+        await user.click(
+            screen.getByRole("link", { name: "Carrito de compras: 2 productos" }),
+        );
+        await user.click(
+            screen.getByRole("button", { name: "Sumar una unidad de Mochila" }),
+        );
+        expect(screen.getByText("Total: $170.000")).toBeInTheDocument();
+
+        // 3. Confirma la compra
+        await user.click(screen.getByRole("link", { name: "Finalizar compra" }));
+        await user.click(screen.getByRole("button", { name: "Confirmar compra" }));
+
+        // 4. Ve su orden, y el carrito queda vacío
+        expect(
+            await screen.findByRole("heading", { name: "Detalle de la orden" }),
+        ).toBeInTheDocument();
+        expect(screen.getByText("Pendiente")).toBeInTheDocument();
+        expect(createOrder).toHaveBeenCalledExactlyOnceWith(
+            ana,
+            [
+                { product: mochila, quantity: 2 },
+                { product: zapatillas, quantity: 1 },
+            ],
+            170000,
+        );
+        expect(saveCart).toHaveBeenLastCalledWith("ana", []);
+    });
+
+    it("si falla la orden, avisa, conserva el carrito y permite reintentar", async () => {
+        const user = userEvent.setup();
+        vi.mocked(getCart).mockResolvedValue([{ product: mochila, quantity: 2 }]);
+        vi.mocked(createOrder).mockRejectedValueOnce(new Error("Sin conexión"));
+        vi.mocked(listenOrder).mockReturnValue(() => {});
+        renderWithProviders(<App />, { user: ana, path: "/checkout" });
+
+        await user.click(await screen.findByRole("button", { name: "Confirmar compra" }));
+
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "No pudimos confirmar tu compra",
+        );
+        expect(screen.getByText("2 × Mochila")).toBeInTheDocument();
+        expect(saveCart).not.toHaveBeenCalledWith("ana", []);
+
+        vi.mocked(createOrder).mockResolvedValueOnce("orden-1");
+        await user.click(screen.getByRole("button", { name: "Confirmar compra" }));
+
+        expect(
+            await screen.findByRole("heading", { name: "Detalle de la orden" }),
+        ).toBeInTheDocument();
+    });
+});
+
+describe("catálogo", () => {
+    it("busca por nombre y avisa si no hay resultados", async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<App />);
+        await screen.findByRole("heading", { name: "Mochila" });
+        const search = screen.getByLabelText("Buscar por nombre");
+
+        await user.type(search, "zapa");
+
+        await waitFor(() =>
+            expect(screen.queryByRole("heading", { name: "Mochila" })).not.toBeInTheDocument(),
+        );
+        expect(screen.getByRole("heading", { name: "Zapatillas" })).toBeInTheDocument();
+
+        await user.clear(search);
+        await user.type(search, "heladera");
+
+        expect(await screen.findByText("No encontramos productos")).toBeInTheDocument();
+    });
+});
+
+describe("panel admin", () => {
+    it("cambia el estado de una orden", async () => {
+        const user = userEvent.setup();
+        vi.mocked(updateOrderStatus).mockResolvedValue();
+        vi.mocked(listenAllOrders).mockImplementation((_status, onChange) => {
+            onChange([order]);
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: admin, path: "/admin/orders" });
+
+        const row = (await screen.findByText("$170.000")).closest("li")!;
+        await user.selectOptions(within(row).getByRole("combobox"), "completed");
+
+        expect(updateOrderStatus).toHaveBeenCalledWith("orden-1", "completed");
+    });
+});

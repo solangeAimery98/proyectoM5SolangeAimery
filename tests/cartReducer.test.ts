@@ -2,27 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { cartReducer } from "../src/contexts/cart/cartReducer";
 import type { CartItem } from "../src/types/CartItem";
-import type { Product } from "../src/types/Product";
+import { mochila, zapatillas } from "./data";
 
 /* Tests unitarios del reducer: es una función pura, así que no necesita mocks */
-
-const mochila: Product = {
-    id: "mochila",
-    name: "Mochila",
-    description: "Para la notebook",
-    price: 50000,
-    stock: 3,
-    categoryId: "accesorios",
-};
-
-const zapatillas: Product = {
-    id: "zapatillas",
-    name: "Zapatillas",
-    description: "Para correr",
-    price: 70000,
-    stock: 5,
-    categoryId: "ropa",
-};
 
 describe("cartReducer", () => {
     describe("load", () => {

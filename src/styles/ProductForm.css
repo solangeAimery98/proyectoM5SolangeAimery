@@ -12,6 +12,15 @@
     max-width: 600px;
 }
 
+.product-form__preview {
+    width: 160px;
+    height: 160px;
+    object-fit: contain; /* la foto entera, sin recortar */
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
 .product-form__actions {
     display: flex;
     flex-wrap: wrap;

@@ -1,8 +1,8 @@
-import { useState, type SubmitEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 
 import { CATEGORIES, type CategoryId } from "../config/categories";
 import type { Product, ProductData } from "../types/Product";
-import { validateProduct } from "../utils/validators";
+import { IMAGE_TYPES, validateImage, validateProduct } from "../utils/validators";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";
 import { FormField } from "./ui/FormField";
@@ -14,7 +14,7 @@ import "../styles/ProductForm.css";
 
 interface ProductFormProps {
     product?: Product;
-    onSubmit: (data: ProductData) => Promise<void>;
+    onSubmit: (data: ProductData, imageFile: File | null) => Promise<void>;
 }
 
 export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
@@ -25,6 +25,9 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
     const [stock, setStock] = useState(product ? String(product.stock) : "");
     const [categoryId, setCategoryId] = useState<string>(product?.categoryId ?? "");
 
+    const [imageFile, setImageFile] = useState<File | null>(null); // null: no eligió una foto nueva
+    const [imagePreview, setImagePreview] = useState(product?.image ?? "");
+
     const [hasSubmitted, setHasSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState("");
@@ -32,7 +35,16 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
     // Los errores se calculan en cada render, pero recién se muestran después del primer envío
     const errors = validateProduct({ name, description, price, stock, categoryId });
     const visibleErrors = hasSubmitted ? errors : {};
-    const isValid = Object.keys(errors).length === 0;
+    const imageError = validateImage(imageFile); // se muestra apenas elige el archivo
+    const isValid = Object.keys(errors).length === 0 && !imageError;
+
+    const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0] ?? null;
+
+        setImageFile(file);
+        // createObjectURL: una dirección temporal para ver el archivo sin subirlo
+        setImagePreview(file ? URL.createObjectURL(file) : (product?.image ?? ""));
+    };
 
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault(); // evita que el navegador recargue la página
@@ -44,13 +56,16 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
         setSubmitError("");
 
         try {
-            await onSubmit({
-                name: name.trim(),
-                description: description.trim(),
-                price: Number(price),
-                stock: Number(stock),
-                categoryId: categoryId as CategoryId, // ya validamos que eligió una
-            });
+            await onSubmit(
+                {
+                    name: name.trim(),
+                    description: description.trim(),
+                    price: Number(price),
+                    stock: Number(stock),
+                    categoryId: categoryId as CategoryId, // ya validamos que eligió una
+                },
+                imageFile,
+            );
         } catch (error) {
             console.error("Error al guardar el producto:", error);
             setSubmitError("No pudimos guardar el producto. Volvé a intentar.");
@@ -146,6 +161,23 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
                 onChange={(event) => setStock(event.target.value)}
                 error={visibleErrors.stock}
             />
+
+            <FormField
+                id="image"
+                label="Foto (opcional)"
+                type="file"
+                accept={IMAGE_TYPES.join(",")}
+                onChange={handleImageChange}
+                error={imageError}
+            />
+
+            {imagePreview && !imageError && (
+                <img
+                    className="product-form__preview"
+                    src={imagePreview}
+                    alt="Vista previa de la foto"
+                />
+            )}
 
             {submitError && (
                 <p className="form-field__error" role="alert">

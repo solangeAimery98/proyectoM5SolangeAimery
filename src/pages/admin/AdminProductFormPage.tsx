@@ -8,6 +8,7 @@ import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
 import { useProducts } from "../../hooks/useProducts";
+import { uploadProductImage } from "../../services/images.service";
 import {
     createProduct,
     getProductById,
@@ -64,7 +65,13 @@ export const AdminProductFormPage = () => {
     };
 
     // Si algo falla, el error llega a ProductForm, que muestra el mensaje
-    const handleSubmit = async (data: ProductData) => {
+    const handleSubmit = async (formData: ProductData, imageFile: File | null) => {
+        const data = { ...formData };
+
+        // Primero la foto: si no se puede subir, no se guarda el producto.
+        // Sin foto nueva no mandamos image, así al editar queda la que estaba
+        if (imageFile) data.image = await uploadProductImage(imageFile);
+
         if (id) {
             await updateProduct(id, data);
         } else {

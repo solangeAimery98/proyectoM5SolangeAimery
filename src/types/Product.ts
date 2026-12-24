@@ -13,8 +13,8 @@ export interface Product {
     updatedAt?: Date;
 }
 
-// Los datos que completa el admin en el formulario
+// Los datos que se guardan de un producto. La foto es opcional
 export type ProductData = Pick<
     Product,
-    "name" | "description" | "price" | "stock" | "categoryId"
+    "name" | "description" | "price" | "stock" | "categoryId" | "image"
 >;

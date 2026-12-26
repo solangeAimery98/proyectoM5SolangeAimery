@@ -123,13 +123,7 @@ export const Navbar = () => {
 
                 {/* Logo: Link navega al inicio sin recargar la página */}
                 <Link to="/" className="navbar__brand" onClick={closeMenu}>
-                    <div className="navbar__logo">
-                        SA
-                    </div>
-
-                    <span className="navbar__brand-name">
-                        Solange Aimery
-                    </span>
+                    Morada
                 </Link>
 
                 {/* Navegación principal: NavLink agrega la clase "active" a la sección actual */}

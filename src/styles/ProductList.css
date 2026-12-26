@@ -12,11 +12,11 @@
     padding: var(--space-xl) var(--space-md);
 }
 
-/* Grid: auto-fit crea tantas columnas como entren (mínimo 220px cada una) */
+/* Grid: auto-fill crea tantas columnas como entren (mínimo 220px cada una) */
 
 .product-list__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: var(--space-md);
 }
 
@@ -28,7 +28,7 @@
     }
 
     .product-list__grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
         gap: var(--space-lg);
     }
 }

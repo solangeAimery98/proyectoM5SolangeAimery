@@ -65,36 +65,11 @@
    ========================================= */
 
 .navbar__brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-
-    color: var(--foreground);
+    color: var(--primary);
+    font-family: var(--font-logo);
+    font-size: var(--font-size-xl);
+    line-height: 1;
     text-decoration: none;
-}
-
-.navbar__logo {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-
-    border-radius: var(--radius-md);
-
-    font-size: var(--font-size-md);
-    font-weight: bold;
-    letter-spacing: -1px;
-}
-
-.navbar__brand-name {
-    font-size: var(--font-size-sm);
-    font-weight: bold;
-    letter-spacing: 0.3px;
 }
 
 /* =========================================
@@ -236,8 +211,8 @@
 
     padding: 0 5px;
 
-    background-color: var(--coral, #ff7f51);
-    color: #ffffff;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
 
     border-radius: 50%;
 
@@ -308,11 +283,7 @@
     }
 
     .navbar__brand {
-        gap: 12px;
-    }
-
-    .navbar__brand-name {
-        font-size: var(--font-size-md);
+        font-size: var(--font-size-2xl);
     }
 
     /* El carrito pasa de ser un link a un botón que abre el resumen */

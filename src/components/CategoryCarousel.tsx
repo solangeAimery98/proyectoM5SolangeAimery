@@ -12,15 +12,27 @@ import "../styles/CategoryCarousel.css";
 
 interface Slide {
     text: string;
-    image?: string; // archivo de la carpeta public. Sin foto se ve el color solo
+    image: string; // archivo de la carpeta public
 }
 
-// Record: obliga a que todas las categorías tengan su texto
+// Record: obliga a que todas las categorías tengan su texto y su foto
 const SLIDES: Record<CategoryId, Slide> = {
-    iluminacion: { text: "Luz cálida para cada rincón" },
-    mesas: { text: "Para comer, trabajar o apoyar el café" },
-    estanterias: { text: "Un lugar para tus libros y tus plantas" },
-    decoracion: { text: "Cuadros, alfombras y objetos con carácter" },
+    iluminacion: {
+        text: "Luz cálida para cada rincón",
+        image: "/categorias/iluminacion.webp",
+    },
+    mesas: {
+        text: "Para comer, trabajar o apoyar el café",
+        image: "/categorias/mesas.webp",
+    },
+    estanterias: {
+        text: "Un lugar para tus libros y tus plantas",
+        image: "/categorias/estanterias.webp",
+    },
+    decoracion: {
+        text: "Cuadros, alfombras y objetos con carácter",
+        image: "/categorias/decoracion.webp",
+    },
 };
 
 export const CategoryCarousel = () => {
@@ -43,8 +55,16 @@ export const CategoryCarousel = () => {
     return (
         <section className="carousel" aria-label="Categorías">
             <ul ref={trackRef} className="carousel__track">
-                {CATEGORY_IDS.map((id) => (
-                    <li key={id} className={`carousel__slide carousel__slide--${id}`}>
+                {CATEGORY_IDS.map((id, index) => (
+                    <li key={id} className="carousel__slide">
+                        <img
+                            src={SLIDES[id].image}
+                            alt="" // decorativa: el título está encima
+                            className="carousel__image"
+                            // lazy: las que no se ven se descargan recién al acercarse
+                            loading={index === 0 ? "eager" : "lazy"}
+                        />
+
                         <div className="carousel__content">
                             <h2 className="carousel__title">{CATEGORIES[id]}</h2>
                             <p className="carousel__text">{SLIDES[id].text}</p>
@@ -53,14 +73,6 @@ export const CategoryCarousel = () => {
                                 Ver {CATEGORIES[id].toLowerCase()}
                             </CategoryLink>
                         </div>
-
-                        {SLIDES[id].image && (
-                            <img
-                                src={SLIDES[id].image}
-                                alt="" // decorativa: el título está al lado
-                                className="carousel__image"
-                            />
-                        )}
                     </li>
                 ))}
             </ul>

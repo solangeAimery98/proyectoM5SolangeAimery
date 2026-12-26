@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router";
 
 import App from "./App";
 
-import { ThemeProvider } from "./contexts/ThemeProvider";
+import { ThemeProvider } from "./contexts/theme/ThemeProvider";
 import { AuthProvider } from "./contexts/auth/AuthProvider";
 import { CartProvider } from "./contexts/cart/CartProvider";
 import { ProductsProvider } from "./contexts/products/ProductsProvider";

@@ -6,7 +6,7 @@ import {
 
 import { ThemeContext } from "./ThemeContext";
 
-import type { Theme } from "../types/Theme";
+import type { Theme } from "../../types/Theme";
 
 interface ThemeProviderProps {
     children: ReactNode;

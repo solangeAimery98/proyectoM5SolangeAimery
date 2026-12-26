@@ -7,7 +7,7 @@ import { AuthContext } from "../src/contexts/auth/AuthContext";
 import { CartProvider } from "../src/contexts/cart/CartProvider";
 import type { AuthContextType } from "../src/contexts/auth/AuthContext.types";
 import { ProductsProvider } from "../src/contexts/products/ProductsProvider";
-import { ThemeProvider } from "../src/contexts/ThemeProvider";
+import { ThemeProvider } from "../src/contexts/theme/ThemeProvider";
 import type { User } from "../src/types/User";
 
 /* Dibuja un componente dentro de los mismos providers que main.tsx.

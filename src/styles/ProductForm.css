@@ -12,6 +12,23 @@
     max-width: 600px;
 }
 
+.product-form__checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    min-height: 44px;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+.product-form__checkbox input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--primary); /* color del tilde */
+}
+
 .product-form__preview {
     width: 160px;
     height: 160px;

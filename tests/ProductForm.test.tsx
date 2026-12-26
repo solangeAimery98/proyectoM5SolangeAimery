@@ -42,6 +42,20 @@ describe("ProductForm", () => {
         expect(onSubmit).not.toHaveBeenCalled();
     });
 
+    it("permite marcar el producto como destacado", async () => {
+        const user = setup();
+        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+
+        await fillForm(user);
+        await user.click(screen.getByRole("checkbox", { name: /Destacado/ }));
+        await user.click(screen.getByRole("button", { name: "Crear producto" }));
+
+        expect(onSubmit).toHaveBeenCalledWith(
+            expect.objectContaining({ isFeatured: true }),
+            null,
+        );
+    });
+
     it("entrega los datos sin espacios de más, con precio y stock como números", async () => {
         const user = setup();
         renderWithProviders(<ProductForm onSubmit={onSubmit} />);
@@ -56,6 +70,7 @@ describe("ProductForm", () => {
                 categoryId: "iluminacion",
                 price: 5000,
                 stock: 12,
+                isFeatured: false,
             },
             null, // no eligió foto
         );

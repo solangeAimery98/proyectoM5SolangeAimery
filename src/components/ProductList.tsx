@@ -1,7 +1,6 @@
 import { CATEGORIES } from "../config/categories";
 import { ProductCard } from "./ProductCard";
 import { Button } from "./ui/Button";
-import { PageHeader } from "./ui/PageHeader";
 import { Spinner } from "./ui/Spinner";
 import { ErrorMessage } from "./ui/ErrorMessage";
 import { EmptyState } from "./ui/EmptyState";
@@ -35,7 +34,7 @@ export const ProductList = () => {
 
     return (
         <section id="productos" className="product-list">
-            <PageHeader title={title} align="center" />
+            <h2 className="section-title">{title}</h2>
 
             {isReady && visibleProducts.length > 0 && hasFilters && (
                 <div className="product-list__clear">

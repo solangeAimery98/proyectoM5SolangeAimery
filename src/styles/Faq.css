@@ -1,0 +1,28 @@
+/* =========================================
+   FAQ (preguntas frecuentes)
+   ========================================= */
+
+.faq {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md) var(--space-3xl);
+}
+
+.faq__item {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq__question {
+    padding: var(--space-md) 0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.faq__question:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.faq__answer {
+    color: var(--muted);
+}

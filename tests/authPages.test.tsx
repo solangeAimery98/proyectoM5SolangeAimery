@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../src/App";
 import { getCart, saveCart } from "../src/services/cart.service";
-import { getProducts } from "../src/services/products.service";
+import { getFeaturedProducts, getProducts } from "../src/services/products.service";
 import { ana } from "./data";
 import { renderWithProviders } from "./renderWithProviders";
 
@@ -25,6 +25,7 @@ beforeEach(() => {
     vi.resetAllMocks();
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(getProducts).mockResolvedValue([]);
+    vi.mocked(getFeaturedProducts).mockResolvedValue([]);
     vi.mocked(getCart).mockResolvedValue([]);
     vi.mocked(saveCart).mockResolvedValue();
 });

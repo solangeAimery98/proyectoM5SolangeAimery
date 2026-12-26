@@ -1,14 +1,27 @@
-import { Outlet } from "react-router";
+import { useEffect } from "react";
+import { Outlet, useLocation, useNavigationType } from "react-router";
 
+import { Footer } from "../components/Footer";
 import { Navbar } from "../components/Navbar";
 import { useAuth } from "../hooks/useAuth";
 
 import "../styles/MainLayout.css";
 
-/* Layout de la tienda (cliente): Navbar fija + espacio para la página actual */
+/* Layout de la tienda (cliente): Navbar fija, la página actual y el Footer */
 
 export const MainLayout = () => {
     const { error } = useAuth();
+    const { pathname, hash } = useLocation();
+    const navigationType = useNavigationType();
+
+    // Cada página nueva se abre desde arriba. Excepciones:
+    // - con #sección, la página se encarga de ir hasta ahí
+    // - POP es el botón "atrás": el navegador vuelve a donde estábamos
+    useEffect(() => {
+        if (hash || navigationType === "POP") return;
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }, [pathname, hash, navigationType]);
 
     return (
         <div className="main-layout">
@@ -25,6 +38,8 @@ export const MainLayout = () => {
                 {/* Outlet: acá React Router coloca la página hija que coincide con la URL */}
                 <Outlet />
             </main>
+
+            <Footer />
         </div>
     );
 };

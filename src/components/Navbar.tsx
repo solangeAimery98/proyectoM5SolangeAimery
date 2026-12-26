@@ -2,11 +2,13 @@ import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
 import { CATEGORIES, CATEGORY_IDS } from "../config/categories";
+import { PRODUCTS_URL } from "../config/routes";
 import { useCart } from "../hooks/useCart";
 import { useProducts } from "../hooks/useProducts";
 import { useScrolled } from "../hooks/useScrolled";
 import { useTheme } from "../hooks/useTheme";
 import { AccountLinks } from "./AccountLinks";
+import { CategoryLink } from "./CategoryLink";
 import { MiniCart } from "./MiniCart";
 import { FormField } from "./ui/FormField";
 import { Icon } from "./ui/Icon";
@@ -16,12 +18,10 @@ import "../styles/Navbar.css";
 // Lo que se puede abrir desde la barra. Un solo estado: nunca hay dos abiertos a la vez
 type Panel = "menu" | "search" | "account" | "cart";
 
-const PRODUCTS_URL = "/#productos"; // la sección del catálogo, dentro del inicio
-
 export const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
     const { count } = useCart(); // unidades en total
-    const { category, changeCategory, search, changeSearch } = useProducts();
+    const { changeCategory, search, changeSearch } = useProducts();
     const navigate = useNavigate();
     const isScrolled = useScrolled();
 
@@ -103,17 +103,13 @@ export const Navbar = () => {
                     <ul className="navbar__links">
                         {CATEGORY_IDS.map((id) => (
                             <li key={id}>
-                                <Link
-                                    to={PRODUCTS_URL}
+                                <CategoryLink
+                                    category={id}
                                     className="navbar__link"
-                                    aria-current={category === id ? "true" : undefined}
-                                    onClick={() => {
-                                        closePanel();
-                                        changeCategory(id);
-                                    }}
+                                    onSelect={closePanel}
                                 >
                                     {CATEGORIES[id]}
-                                </Link>
+                                </CategoryLink>
                             </li>
                         ))}
                     </ul>

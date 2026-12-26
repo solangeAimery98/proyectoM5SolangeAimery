@@ -10,6 +10,7 @@ import {
     query,
     where,
     orderBy,
+    limit,
     type DocumentSnapshot,
 } from "firebase/firestore";
 
@@ -57,6 +58,23 @@ export const getProductsByCategory = async (
         collection(db, "products"), //referencia a la coleccion
         where("categoryId", "==", categoryId), //condicion
         orderBy("price", "asc"), //ordenamiento
+    );
+
+    const snapshot = await getDocs(q);
+
+    return snapshot.docs.map(mapProduct);
+};
+
+// Obtener los favoritos de la portada: los que el admin marcó como destacados
+const FEATURED_LIMIT = 4;
+
+export const getFeaturedProducts = async (): Promise<Product[]> => {
+    if (!navigator.onLine) throw new Error("Sin conexión a internet");
+
+    const q = query(
+        collection(db, "products"),
+        where("isFeatured", "==", true),
+        limit(FEATURED_LIMIT), //no trae más documentos de los que se muestran
     );
 
     const snapshot = await getDocs(q);

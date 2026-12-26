@@ -1,0 +1,56 @@
+/* =========================================
+   FEATURED PRODUCTS (Nuestros favoritos)
+   Una sola fila: en celular se desliza; en desktop entran los cuatro.
+   ========================================= */
+
+.featured {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md) 0;
+}
+
+/* Reserva el alto de las tarjetas: así lo de abajo no salta cuando llegan */
+.featured__loading {
+    min-height: 540px;
+}
+
+.featured__list {
+    display: flex;
+    gap: var(--space-md);
+
+    margin: 0;
+    padding: var(--space-sm) 0; /* lugar para que la tarjeta suba al pasar el mouse */
+    list-style: none;
+
+    overflow-x: auto;
+}
+
+.featured__item {
+    flex: 0 0 75%; /* se asoma la siguiente: invita a deslizar */
+    max-width: 280px;
+}
+
+/* Todas las tarjetas con el mismo alto */
+.featured__item .product-card {
+    height: 100%;
+}
+
+@media (min-width: 768px) {
+    .featured {
+        padding: var(--space-2xl) var(--space-lg) 0;
+    }
+
+    .featured__loading {
+        min-height: 600px;
+    }
+
+    .featured__list {
+        gap: var(--space-lg);
+    }
+}
+
+@media (min-width: 1024px) {
+    .featured__item {
+        flex: 1; /* se reparten el ancho */
+    }
+}

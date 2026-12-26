@@ -1,11 +1,15 @@
-import { addDoc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { addDoc, getDoc, getDocs, limit, setDoc, updateDoc, where } from "firebase/firestore";
 import type { User as FirebaseUser } from "firebase/auth";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getCart, saveCart } from "../src/services/cart.service";
 import { uploadProductImage } from "../src/services/images.service";
 import { createOrder } from "../src/services/orders.service";
-import { getProductById, updateProduct } from "../src/services/products.service";
+import {
+    getFeaturedProducts,
+    getProductById,
+    updateProduct,
+} from "../src/services/products.service";
 import { ensureUserProfile, getUserProfile } from "../src/services/users.service";
 import { ana, mochila } from "./data";
 
@@ -91,6 +95,18 @@ describe("productos", () => {
         mockDocument("x", null);
 
         expect(await getProductById("x")).toBeNull();
+    });
+
+    it("pide solo los destacados, y no más de cuatro", async () => {
+        vi.mocked(getDocs).mockResolvedValue({
+            docs: [{ id: "mochila", data: () => mochila }],
+        } as unknown as Awaited<ReturnType<typeof getDocs>>);
+
+        const products = await getFeaturedProducts();
+
+        expect(products[0].id).toBe("mochila");
+        expect(where).toHaveBeenCalledWith("isFeatured", "==", true);
+        expect(limit).toHaveBeenCalledWith(4);
     });
 
     it("al editar, cambia solo los datos que recibe", async () => {

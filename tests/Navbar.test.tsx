@@ -4,7 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "../src/App";
 import { getCart, saveCart } from "../src/services/cart.service";
-import { getProducts, getProductsByCategory } from "../src/services/products.service";
+import {
+    getFeaturedProducts,
+    getProducts,
+    getProductsByCategory,
+} from "../src/services/products.service";
 import { admin, ana, mochila, zapatillas } from "./data";
 import { renderWithProviders } from "./renderWithProviders";
 
@@ -15,10 +19,14 @@ vi.mock("../src/services/products.service");
 beforeEach(() => {
     vi.resetAllMocks();
     vi.mocked(getProducts).mockResolvedValue([mochila, zapatillas]);
+    vi.mocked(getFeaturedProducts).mockResolvedValue([]);
     vi.mocked(getProductsByCategory).mockResolvedValue([zapatillas]);
     vi.mocked(getCart).mockResolvedValue([{ product: mochila, quantity: 2 }]);
     vi.mocked(saveCart).mockResolvedValue();
 });
+
+// Algunos links se repiten en el Footer: miramos solo la Navbar (banner)
+const navbar = () => within(screen.getByRole("banner"));
 
 const openAccount = (user: ReturnType<typeof userEvent.setup>) =>
     user.click(screen.getByRole("button", { name: "Tu cuenta" }));
@@ -45,7 +53,7 @@ describe("menú de la cuenta", () => {
 
         await openAccount(user);
 
-        expect(screen.getByRole("link", { name: "Mis órdenes" })).toBeInTheDocument();
+        expect(navbar().getByRole("link", { name: "Mis órdenes" })).toBeInTheDocument();
         expect(screen.queryByText("Panel admin")).not.toBeInTheDocument();
     });
 
@@ -122,11 +130,11 @@ describe("búsqueda y categorías", () => {
         await user.type(screen.getByLabelText("Buscar por nombre"), "mochi");
         await screen.findByRole("heading", { name: 'Resultados para "mochi"' });
 
-        await user.click(screen.getByRole("link", { name: "Mesas" }));
+        await user.click(navbar().getByRole("link", { name: "Mesas" }));
 
         expect(await screen.findByRole("heading", { name: "Mesas" })).toBeInTheDocument();
         expect(await screen.findByRole("heading", { name: "Zapatillas" })).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "Mesas" })).toHaveAttribute("aria-current");
+        expect(navbar().getByRole("link", { name: "Mesas" })).toHaveAttribute("aria-current");
 
         await user.click(screen.getByRole("button", { name: "Ver todos los productos" }));
 

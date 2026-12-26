@@ -224,3 +224,25 @@
     }
 
 }
+
+
+/* =========================================
+   GUARDA DE ARCOS
+   Dos arcos, uno dentro del otro, dibujados con un gradiente y repetidos a lo ancho.
+   La línea de arriba marca la separación con la sección anterior.
+   ========================================= */
+
+.arches {
+    height: 44px;
+
+    background-color: var(--arches);
+    background-image: radial-gradient(
+        circle at 50% 100%,
+        var(--arches-detail) 9px,
+        var(--background-2) 10px 19px,
+        transparent 20px
+    );
+    background-size: 48px 100%;
+    background-position: center;
+    border-top: 6px solid var(--arches-detail);
+}

@@ -24,6 +24,7 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
     const [price, setPrice] = useState(product ? String(product.price) : "");
     const [stock, setStock] = useState(product ? String(product.stock) : "");
     const [categoryId, setCategoryId] = useState<string>(product?.categoryId ?? "");
+    const [isFeatured, setIsFeatured] = useState(product?.isFeatured ?? false);
 
     const [imageFile, setImageFile] = useState<File | null>(null); // null: no eligió una foto nueva
     const [imagePreview, setImagePreview] = useState(product?.image ?? "");
@@ -63,6 +64,7 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
                     price: Number(price),
                     stock: Number(stock),
                     categoryId: categoryId as CategoryId, // ya validamos que eligió una
+                    isFeatured,
                 },
                 imageFile,
             );
@@ -161,6 +163,15 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
                 onChange={(event) => setStock(event.target.value)}
                 error={visibleErrors.stock}
             />
+
+            <label className="product-form__checkbox">
+                <input
+                    type="checkbox"
+                    checked={isFeatured}
+                    onChange={(event) => setIsFeatured(event.target.checked)}
+                />
+                Destacado: mostrar en "Nuestros favoritos" (hasta 4)
+            </label>
 
             <FormField
                 id="image"

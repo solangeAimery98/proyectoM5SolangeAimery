@@ -137,6 +137,7 @@ export const AdminProductsPage = () => {
                                     {CATEGORIES[product.categoryId]} · $
                                     {product.price.toLocaleString("es-AR")} · Stock:{" "}
                                     {product.stock}
+                                    {product.isFeatured && " · Destacado"}
                                 </p>
                             </div>
 

@@ -34,7 +34,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       <div className="product-card__content">
         <span className="product-card__category">{categoryName}</span>
 
-        <h2 className="product-card__title">{product.name}</h2>
+        <h3 className="product-card__title">{product.name}</h3>
 
         <p className="product-card__description">{product.description}</p>
 

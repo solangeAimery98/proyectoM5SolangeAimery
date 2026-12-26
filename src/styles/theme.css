@@ -56,6 +56,10 @@
     /* Borders */
     --border: var(--cream-600);
 
+    /* Guarda de arcos (portada y pie de página) */
+    --arches: var(--pink-500);
+    --arches-detail: var(--bordeaux-500);
+
 
     /* -------------------------------------
        TYPOGRAPHY
@@ -140,6 +144,10 @@
 
     /* Borders */
     --border: #4d2c33;
+
+    /* Guarda de arcos */
+    --arches: var(--bordeaux-500);
+    --arches-detail: var(--pink-500);
 
     /* Shadows */
     --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);

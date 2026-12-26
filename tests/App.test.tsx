@@ -12,6 +12,7 @@ import {
     updateOrderStatus,
 } from "../src/services/orders.service";
 import {
+    getFeaturedProducts,
     getProductById,
     getProducts,
     getProductsByCategory,
@@ -46,6 +47,7 @@ beforeEach(() => {
     vi.spyOn(console, "error").mockImplementation(() => {});
 
     vi.mocked(getProducts).mockResolvedValue([mochila, zapatillas]);
+    vi.mocked(getFeaturedProducts).mockResolvedValue([]);
     vi.mocked(getCart).mockResolvedValue([]);
     vi.mocked(saveCart).mockResolvedValue();
 });
@@ -151,7 +153,7 @@ describe("catálogo: categoría y detalle", () => {
         renderWithProviders(<App />);
         await screen.findByRole("heading", { name: "Mochila" });
 
-        await user.click(screen.getByRole("link", { name: "Mesas" }));
+        await user.click(within(screen.getByRole("banner")).getByRole("link", { name: "Mesas" }));
 
         expect(await screen.findByRole("heading", { name: "Zapatillas" })).toBeInTheDocument();
         expect(screen.queryByRole("heading", { name: "Mochila" })).not.toBeInTheDocument();

@@ -19,4 +19,5 @@ if (typeof HTMLDialogElement !== "undefined") {
         this.open = false;
     };
     Element.prototype.scrollIntoView = () => {};
+    window.scrollTo = () => {};
 }

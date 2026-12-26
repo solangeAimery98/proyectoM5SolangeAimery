@@ -15,6 +15,7 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../config/firebase";
+import { FEATURED_LIMIT } from "../config/products";
 import type { Product, ProductData } from "../types/Product";
 
 // Convertir un documento de Firestore en un Product (lo usan todas las consultas)
@@ -66,8 +67,6 @@ export const getProductsByCategory = async (
 };
 
 // Obtener los favoritos de la portada: los que el admin marcó como destacados
-export const FEATURED_LIMIT = 4;
-
 export const getFeaturedProducts = async (): Promise<Product[]> => {
     if (!navigator.onLine) throw new Error("Sin conexión a internet");
 

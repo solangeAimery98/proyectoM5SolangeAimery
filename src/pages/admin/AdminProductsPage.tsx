@@ -11,6 +11,7 @@ import { CATEGORIES } from "../../config/categories";
 import { useProducts } from "../../hooks/useProducts";
 import { deleteProduct, getProducts } from "../../services/products.service";
 import type { Product } from "../../types/Product";
+import { formatPrice } from "../../utils/format";
 
 import "../../styles/Page.css";
 import "../../styles/AdminProductsPage.css";
@@ -134,8 +135,8 @@ export const AdminProductsPage = () => {
                             <div className="admin-products__info">
                                 <h2 className="admin-products__name">{product.name}</h2>
                                 <p className="admin-products__detail">
-                                    {CATEGORIES[product.categoryId]} · $
-                                    {product.price.toLocaleString("es-AR")} · Stock:{" "}
+                                    {CATEGORIES[product.categoryId]} ·{" "}
+                                    {formatPrice(product.price)} · Stock:{" "}
                                     {product.stock}
                                     {product.isFeatured && " · Destacado"}
                                 </p>

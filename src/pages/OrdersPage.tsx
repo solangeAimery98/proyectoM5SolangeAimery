@@ -9,6 +9,7 @@ import { Spinner } from "../components/ui/Spinner";
 import { useAuth } from "../hooks/useAuth";
 import { listenUserOrders } from "../services/orders.service";
 import type { Order } from "../types/Order";
+import { formatDate, formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/OrdersPage.css";
@@ -87,11 +88,11 @@ export const OrdersPage = () => {
                             <li key={order.id} className="orders__item">
                                 <div className="orders__info">
                                     <p className="orders__date">
-                                        {order.createdAt.toLocaleDateString("es-AR")} ·{" "}
+                                        {formatDate(order.createdAt)} ·{" "}
                                         {units} {units === 1 ? "producto" : "productos"}
                                     </p>
                                     <p className="orders__total">
-                                        ${order.total.toLocaleString("es-AR")}
+                                        {formatPrice(order.total)}
                                     </p>
                                 </div>
 

@@ -8,3 +8,6 @@ export const ORDER_STATUS: Record<OrderStatus, string> = {
     completed: "Completada",
     cancelled: "Cancelada",
 };
+
+// Los estados en una lista, para recorrerlos. Object.keys devuelve string[]: aclaramos el tipo
+export const ORDER_STATUSES = Object.keys(ORDER_STATUS) as OrderStatus[];

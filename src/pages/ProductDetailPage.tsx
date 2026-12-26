@@ -10,6 +10,7 @@ import { Spinner } from "../components/ui/Spinner";
 import { CATEGORIES } from "../config/categories";
 import { getProductById } from "../services/products.service";
 import type { Product } from "../types/Product";
+import { formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/ProductDetailPage.css";
@@ -100,7 +101,7 @@ export const ProductDetailPage = () => {
                         />
 
                         <p className="product-detail__price">
-                            ${product.price.toLocaleString("es-AR")}
+                            {formatPrice(product.price)}
                         </p>
 
                         <p className="page__text">{product.description}</p>

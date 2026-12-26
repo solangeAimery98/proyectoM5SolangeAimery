@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
+import { formatPrice } from "../utils/format";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";
 import { Icon } from "./ui/Icon";
@@ -80,7 +81,7 @@ export const MiniCart = ({ onClose }: MiniCartProps) => {
                                     <div>
                                         <p className="mini-cart__name">{product.name}</p>
                                         <p className="mini-cart__detail">
-                                            {quantity} × ${product.price.toLocaleString("es-AR")}
+                                            {quantity} × {formatPrice(product.price)}
                                         </p>
                                     </div>
                                 </li>
@@ -88,7 +89,7 @@ export const MiniCart = ({ onClose }: MiniCartProps) => {
                         </ul>
 
                         <p className="mini-cart__total">
-                            Total: ${total.toLocaleString("es-AR")}
+                            Total: {formatPrice(total)}
                         </p>
                     </>
                 ) : (

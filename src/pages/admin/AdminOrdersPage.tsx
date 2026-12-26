@@ -6,17 +6,15 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
-import { ORDER_STATUS } from "../../config/orderStatus";
+import { ORDER_STATUS, ORDER_STATUSES } from "../../config/orderStatus";
 import { listenAllOrders, updateOrderStatus } from "../../services/orders.service";
 import type { Order, OrderStatus } from "../../types/Order";
+import { formatDate, formatPrice } from "../../utils/format";
 
 import "../../styles/Page.css";
 import "../../styles/AdminOrdersPage.css";
 
 /* Gestión de órdenes: la ruta es /admin/orders */
-
-// Object.keys devuelve string[]: aclaramos que son estados de una orden
-const statuses = Object.keys(ORDER_STATUS) as OrderStatus[];
 
 export const AdminOrdersPage = () => {
     const [orders, setOrders] = useState<Order[]>([]);
@@ -94,7 +92,7 @@ export const AdminOrdersPage = () => {
                     Todas
                 </Button>
 
-                {statuses.map((status) => (
+                {ORDER_STATUSES.map((status) => (
                     <Button
                         key={status}
                         size="sm"
@@ -136,7 +134,7 @@ export const AdminOrdersPage = () => {
                         <li key={order.id} className="admin-orders__item">
                             <div className="admin-orders__info">
                                 <p className="admin-orders__detail">
-                                    {order.createdAt.toLocaleDateString("es-AR")} ·{" "}
+                                    {formatDate(order.createdAt)} ·{" "}
                                     {order.userEmail ?? "Sin email"}
                                 </p>
                                 <p className="admin-orders__detail">
@@ -145,7 +143,7 @@ export const AdminOrdersPage = () => {
                                         .join(", ")}
                                 </p>
                                 <p className="admin-orders__total">
-                                    ${order.total.toLocaleString("es-AR")}
+                                    {formatPrice(order.total)}
                                 </p>
                             </div>
 
@@ -163,7 +161,7 @@ export const AdminOrdersPage = () => {
                                 disabled={updatingId === order.id}
                                 aria-label={`Cambiar el estado de la orden de ${order.userEmail ?? "un cliente"}`}
                             >
-                                {statuses.map((status) => (
+                                {ORDER_STATUSES.map((status) => (
                                     <option key={status} value={status}>
                                         {ORDER_STATUS[status]}
                                     </option>

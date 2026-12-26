@@ -1,5 +1,6 @@
 import { CATEGORIES } from "../config/categories";
 import type { Product } from "../types/Product";
+import { formatPrice } from "../utils/format";
 import { AddToCartButton } from "./AddToCartButton";
 import { ButtonLink } from "./ui/ButtonLink";
 import { Card } from "./ui/Card";
@@ -40,7 +41,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
 
         <div className="product-card__footer">
           <span className="product-card__price">
-            ${product.price.toLocaleString("es-AR")}
+            {formatPrice(product.price)}
           </span>
 
           <ButtonLink

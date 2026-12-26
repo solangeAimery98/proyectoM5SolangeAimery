@@ -9,6 +9,7 @@ import { PageHeader } from "../components/ui/PageHeader";
 import { Spinner } from "../components/ui/Spinner";
 import { listenOrder } from "../services/orders.service";
 import type { Order } from "../types/Order";
+import { formatDate, formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/OrderDetailPage.css";
@@ -76,7 +77,7 @@ export const OrderDetailPage = () => {
             {isReady && order && (
                 <div className="order-detail">
                     <p className="order-detail__info">
-                        {order.createdAt.toLocaleDateString("es-AR")}
+                        {formatDate(order.createdAt)}
                         <OrderStatusBadge status={order.status} />
                     </p>
 
@@ -87,14 +88,14 @@ export const OrderDetailPage = () => {
                                     {item.quantity} × {item.name}
                                 </span>
                                 <span>
-                                    ${(item.price * item.quantity).toLocaleString("es-AR")}
+                                    {formatPrice(item.price * item.quantity)}
                                 </span>
                             </li>
                         ))}
                     </ul>
 
                     <p className="order-detail__total">
-                        Total: ${order.total.toLocaleString("es-AR")}
+                        Total: {formatPrice(order.total)}
                     </p>
 
                     <ButtonLink to="/orders" variant="secondary" fullWidth>

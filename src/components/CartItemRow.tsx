@@ -1,5 +1,6 @@
 import { useCart } from "../hooks/useCart";
 import type { CartItem } from "../types/CartItem";
+import { formatPrice } from "../utils/format";
 import { Button } from "./ui/Button";
 
 import "../styles/CartItemRow.css";
@@ -31,7 +32,7 @@ export const CartItemRow = ({ item }: CartItemRowProps) => {
             <div className="cart-item__info">
                 <h2 className="cart-item__name">{product.name}</h2>
                 <p className="cart-item__price">
-                    ${product.price.toLocaleString("es-AR")} por unidad
+                    {formatPrice(product.price)} por unidad
                 </p>
 
                 <div className="cart-item__actions">
@@ -68,7 +69,7 @@ export const CartItemRow = ({ item }: CartItemRowProps) => {
             </div>
 
             <p className="cart-item__subtotal">
-                ${subtotal.toLocaleString("es-AR")}
+                {formatPrice(subtotal)}
             </p>
         </li>
     );

@@ -6,9 +6,10 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
-import { ORDER_STATUS } from "../../config/orderStatus";
+import { ORDER_STATUS, ORDER_STATUSES } from "../../config/orderStatus";
 import { listenOrdersSince } from "../../services/orders.service";
-import type { Order, OrderStatus } from "../../types/Order";
+import type { Order } from "../../types/Order";
+import { formatPrice } from "../../utils/format";
 import { getMetrics } from "../../utils/metrics";
 
 import "../../styles/Page.css";
@@ -17,12 +18,6 @@ import "../../styles/AdminDashboardPage.css";
 /* Portada del panel admin, con las métricas de la tienda: la ruta es /admin (ruta index) */
 
 const METRICS_DAYS = 30; // cuántos días para atrás se miran
-
-// Object.keys devuelve string[]: aclaramos que son estados de una orden
-const statuses = Object.keys(ORDER_STATUS) as OrderStatus[];
-
-const formatPrice = (price: number) =>
-    `$${price.toLocaleString("es-AR", { maximumFractionDigits: 0 })}`;
 
 export const AdminDashboardPage = () => {
     const [orders, setOrders] = useState<Order[]>([]);
@@ -88,14 +83,14 @@ export const AdminDashboardPage = () => {
             {isReady && orders.length > 0 && (
                 <>
                     <div className="dashboard__stats">
-                        <StatCard label="Ventas" value={formatPrice(metrics.sales)} />
+                        <StatCard label="Ventas" value={formatPrice(Math.round(metrics.sales))} />
                         <StatCard
                             label="Órdenes (sin canceladas)"
                             value={String(metrics.orderCount)}
                         />
                         <StatCard
                             label="Ticket promedio"
-                            value={formatPrice(metrics.averageTicket)}
+                            value={formatPrice(Math.round(metrics.averageTicket))}
                         />
                     </div>
 
@@ -103,7 +98,7 @@ export const AdminDashboardPage = () => {
                         <section>
                             <h2 className="dashboard__title">Órdenes por estado</h2>
                             <BarList
-                                items={statuses.map((status) => ({
+                                items={ORDER_STATUSES.map((status) => ({
                                     id: status,
                                     label: ORDER_STATUS[status],
                                     value: metrics.countByStatus[status],

@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react";
 
 import { CATEGORIES, type CategoryId } from "../config/categories";
+import { FEATURED_LIMIT } from "../config/products";
 import type { Product, ProductData } from "../types/Product";
-import { FEATURED_LIMIT } from "../services/products.service";
 import { IMAGE_TYPES, validateImage, validateProduct } from "../utils/validators";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";

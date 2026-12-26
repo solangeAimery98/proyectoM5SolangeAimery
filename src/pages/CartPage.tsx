@@ -6,6 +6,7 @@ import { PageHeader } from "../components/ui/PageHeader";
 import { Spinner } from "../components/ui/Spinner";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
+import { formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/CartPage.css";
@@ -63,7 +64,7 @@ export const CartPage = () => {
                     </ul>
 
                     <p className="cart-page__total">
-                        Total: ${total.toLocaleString("es-AR")}
+                        Total: {formatPrice(total)}
                     </p>
 
                     <ButtonLink to="/checkout" className="cart-page__checkout">

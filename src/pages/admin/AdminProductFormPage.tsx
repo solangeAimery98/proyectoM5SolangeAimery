@@ -7,11 +7,11 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
+import { FEATURED_LIMIT } from "../../config/products";
 import { useProducts } from "../../hooks/useProducts";
 import { uploadProductImage } from "../../services/images.service";
 import {
     createProduct,
-    FEATURED_LIMIT,
     getFeaturedProducts,
     getProductById,
     updateProduct,

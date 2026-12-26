@@ -10,6 +10,7 @@ import { Spinner } from "../components/ui/Spinner";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
 import { createOrder } from "../services/orders.service";
+import { formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/CheckoutPage.css";
@@ -82,14 +83,14 @@ export const CheckoutPage = () => {
                                     {quantity} × {product.name}
                                 </span>
                                 <span>
-                                    ${(product.price * quantity).toLocaleString("es-AR")}
+                                    {formatPrice(product.price * quantity)}
                                 </span>
                             </li>
                         ))}
                     </ul>
 
                     <p className="checkout__total">
-                        Total: ${total.toLocaleString("es-AR")}
+                        Total: {formatPrice(total)}
                     </p>
 
                     <p className="page__text">

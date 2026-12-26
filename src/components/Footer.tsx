@@ -2,14 +2,21 @@ import { Link } from "react-router";
 
 import { CATEGORIES, CATEGORY_IDS } from "../config/categories";
 import { useAuth } from "../hooks/useAuth";
+import { useTheme } from "../hooks/useTheme";
 import { CategoryLink } from "./CategoryLink";
+import { Logo } from "./Logo";
 
 import "../styles/Footer.css";
 
-/* Pie de página de la tienda: accesos a las categorías y a la cuenta */
+/* Pie de página de la tienda: accesos a las categorías y a la cuenta, y la firma */
 
 export const Footer = () => {
     const { user } = useAuth();
+    const { theme } = useTheme();
+
+    // Cada modo tiene su firma, para que contraste con el fondo
+    const signature =
+        theme === "dark" ? "/firma/firma-rosa.webp" : "/firma/firma-bordo.webp";
 
     return (
         <footer className="footer">
@@ -18,7 +25,7 @@ export const Footer = () => {
             <div className="footer__content">
                 <div>
                     <Link to="/" className="footer__brand">
-                        Morada
+                        <Logo className="footer__logo" />
                     </Link>
                     <p className="footer__text">Muebles y objetos para tu casa.</p>
                 </div>
@@ -59,9 +66,27 @@ export const Footer = () => {
                 </nav>
             </div>
 
-            <p className="footer__note">
-                Proyecto de estudio de Solange Aimery. Las compras son de prueba.
-            </p>
+            <div className="footer__bottom">
+                <p className="footer__made-by">
+                    Hecho con{" "}
+                    <span role="img" aria-label="amor">
+                        ♥
+                    </span>{" "}
+                    por
+                </p>
+
+                <img
+                    src={signature}
+                    alt="Solange Aimery"
+                    className="footer__signature"
+                    width={480}
+                    height={100}
+                />
+
+                <p className="footer__note">
+                    © 2026 Morada · Proyecto de estudio, las compras son de prueba.
+                </p>
+            </div>
         </footer>
     );
 };

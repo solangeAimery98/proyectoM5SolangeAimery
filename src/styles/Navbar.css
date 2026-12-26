@@ -24,11 +24,14 @@
     padding: var(--space-sm) var(--space-md);
 }
 
-.navbar__brand {
-    color: var(--primary);
-    font-family: var(--font-logo);
-    font-size: 1.5rem;
-    line-height: 1;
+/* En tamaño chico "COOL STUFF" no se leería: se ve solo la palabra Morada.
+   cover + top: la imagen llena el ancho y se recorta lo que sobra abajo. */
+.navbar__logo {
+    display: block;
+    width: 112px;
+    height: 26px;
+    object-fit: cover;
+    object-position: top;
 }
 
 /* -------------------------------------
@@ -181,9 +184,13 @@
         transition: height 0.25s ease;
     }
 
-    .navbar__brand {
-        font-size: 2.5rem;
-        transition: font-size 0.25s ease;
+    /* Con lugar, el logo completo */
+    .navbar__logo {
+        width: 210px;
+        height: 60px;
+        transition:
+            width 0.25s ease,
+            height 0.25s ease;
     }
 
     .navbar__menu-button {
@@ -208,6 +215,11 @@
         padding: 0;
     }
 
+    /* Menos espacio a los costados: así las cuatro entran en un renglón desde 1024px */
+    .navbar__link {
+        padding-inline: var(--space-sm);
+    }
+
     .navbar__account {
         display: block;
     }
@@ -222,15 +234,16 @@
         height: 60px;
     }
 
-    .navbar--compact .navbar__brand {
-        font-size: 1.5rem;
+    .navbar--compact .navbar__logo {
+        width: 140px;
+        height: 32px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .navbar,
     .navbar__container,
-    .navbar__brand {
+    .navbar__logo {
         transition: none;
     }
 }

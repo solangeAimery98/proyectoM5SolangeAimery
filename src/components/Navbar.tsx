@@ -9,6 +9,7 @@ import { useScrolled } from "../hooks/useScrolled";
 import { useTheme } from "../hooks/useTheme";
 import { AccountLinks } from "./AccountLinks";
 import { CategoryLink } from "./CategoryLink";
+import { Logo } from "./Logo";
 import { MiniCart } from "./MiniCart";
 import { FormField } from "./ui/FormField";
 import { Icon } from "./ui/Icon";
@@ -92,7 +93,7 @@ export const Navbar = () => {
                         changeCategory(null);
                     }}
                 >
-                    Morada
+                    <Logo className="navbar__logo" />
                 </Link>
 
                 <nav

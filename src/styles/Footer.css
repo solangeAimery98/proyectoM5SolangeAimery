@@ -16,10 +16,13 @@
 }
 
 .footer__brand {
-    color: var(--primary);
-    font-family: var(--font-logo);
-    font-size: var(--font-size-3xl);
-    line-height: 1;
+    display: inline-block;
+}
+
+.footer__logo {
+    display: block;
+    width: 220px;
+    height: auto; /* conserva la proporción */
 }
 
 .footer__text {
@@ -57,13 +60,34 @@
     outline-offset: 2px;
 }
 
-.footer__note {
-    margin: 0;
-    padding: var(--space-md);
+.footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+
+    padding: var(--space-lg) var(--space-md);
+
     border-top: 1px solid var(--border);
-    color: var(--muted);
     font-size: var(--font-size-sm);
     text-align: center;
+}
+
+.footer__made-by {
+    margin: 0;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer__signature {
+    width: 200px;
+    height: auto; /* conserva la proporción de la firma */
+}
+
+.footer__note {
+    margin: var(--space-sm) 0 0;
+    color: var(--muted);
 }
 
 @media (min-width: 768px) {

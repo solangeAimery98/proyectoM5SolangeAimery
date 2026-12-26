@@ -67,6 +67,20 @@ describe("carrusel y footer", () => {
         expect(getProductsByCategory).toHaveBeenCalledWith("mesas");
     });
 
+    it("el logo y la firma cambian con el modo claro y oscuro", async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<App />);
+        const signature = screen.getByAltText("Solange Aimery");
+        const [logo] = screen.getAllByAltText("Morada"); // el de la Navbar
+        expect(signature).toHaveAttribute("src", "/firma/firma-bordo.webp");
+        expect(logo).toHaveAttribute("src", "/logo/logo-bordo.webp");
+
+        await user.click(screen.getByRole("button", { name: "Activar modo oscuro" }));
+
+        expect(signature).toHaveAttribute("src", "/firma/firma-rosa.webp");
+        expect(logo).toHaveAttribute("src", "/logo/logo-rosa.webp");
+    });
+
     it("el footer muestra Mis órdenes solo con la sesión iniciada", () => {
         const { unmount } = renderWithProviders(<App />);
         const footer = () => within(screen.getByRole("contentinfo"));

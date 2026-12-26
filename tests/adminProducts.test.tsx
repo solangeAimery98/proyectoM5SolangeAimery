@@ -8,6 +8,7 @@ import { uploadProductImage } from "../src/services/images.service";
 import {
     createProduct,
     deleteProduct,
+    getFeaturedProducts,
     getProductById,
     getProducts,
     updateProduct,
@@ -32,6 +33,7 @@ beforeEach(() => {
     URL.createObjectURL = () => "blob:foto"; // jsdom no trae esta función del navegador
 
     vi.mocked(getProducts).mockResolvedValue([mochila, zapatillas]);
+    vi.mocked(getFeaturedProducts).mockResolvedValue([]);
     vi.mocked(getCart).mockResolvedValue([]);
     vi.mocked(saveCart).mockResolvedValue();
 });
@@ -86,6 +88,45 @@ describe("crear y editar", () => {
         expect(data.price).toBe(60000);
         expect(data).not.toHaveProperty("image");
         expect(uploadProductImage).not.toHaveBeenCalled();
+    });
+});
+
+describe("límite de destacados", () => {
+    const fourFeatured = ["1", "2", "3", "4"].map((id) => ({
+        ...mochila,
+        id,
+        isFeatured: true,
+    }));
+
+    beforeEach(() => {
+        vi.mocked(getFeaturedProducts).mockResolvedValue(fourFeatured);
+    });
+
+    it("con cuatro ocupados, no deja destacar un producto nuevo", async () => {
+        renderAdmin("/admin/products/new");
+
+        expect(await screen.findByRole("checkbox", { name: /Destacado/ })).toBeDisabled();
+    });
+
+    it("con tres ocupados, todavía deja destacar otro", async () => {
+        vi.mocked(getFeaturedProducts).mockResolvedValue(fourFeatured.slice(1));
+        renderAdmin("/admin/products/new");
+
+        expect(await screen.findByRole("checkbox", { name: /Destacado/ })).toBeEnabled();
+    });
+
+    it("con cuatro ocupados, uno que ya es destacado se puede desmarcar", async () => {
+        const user = userEvent.setup();
+        vi.mocked(getProductById).mockResolvedValue(fourFeatured[0]);
+        renderAdmin("/admin/products/1/edit");
+
+        await user.click(await screen.findByRole("checkbox", { name: /Destacado/ }));
+        await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
+
+        expect(updateProduct).toHaveBeenCalledWith(
+            "1",
+            expect.objectContaining({ isFeatured: false }),
+        );
     });
 });
 

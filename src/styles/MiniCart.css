@@ -1,6 +1,6 @@
 /* =========================================
    MINI CART
-   Panel lateral izquierdo. En celular ocupa toda la pantalla.
+   Panel lateral derecho. En celular ocupa toda la pantalla.
    ========================================= */
 
 .mini-cart {
@@ -8,7 +8,7 @@
     max-width: none;
     height: 100dvh; /* dvh: descuenta la barra del navegador en celular */
     max-height: none;
-    margin: 0; /* sin margen queda pegado a la izquierda */
+    margin: 0 0 0 auto; /* el margen izquierdo automático lo empuja a la derecha */
     padding: 0;
 
     background-color: var(--background-1);
@@ -29,7 +29,7 @@ html:has(.mini-cart[open]) {
 
 @keyframes mini-cart-in {
     from {
-        transform: translateX(-100%);
+        transform: translateX(100%);
     }
 }
 

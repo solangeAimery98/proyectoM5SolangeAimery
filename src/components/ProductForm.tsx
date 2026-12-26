@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type SubmitEvent } from "react";
 
 import { CATEGORIES, type CategoryId } from "../config/categories";
 import type { Product, ProductData } from "../types/Product";
+import { FEATURED_LIMIT } from "../services/products.service";
 import { IMAGE_TYPES, validateImage, validateProduct } from "../utils/validators";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";
@@ -14,10 +15,11 @@ import "../styles/ProductForm.css";
 
 interface ProductFormProps {
     product?: Product;
+    canBeFeatured: boolean; // false: ya están ocupados todos los lugares de destacados
     onSubmit: (data: ProductData, imageFile: File | null) => Promise<void>;
 }
 
-export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
+export const ProductForm = ({ product, canBeFeatured, onSubmit }: ProductFormProps) => {
     // Los inputs trabajan con texto: precio y stock se convierten al guardar
     const [name, setName] = useState(product?.name ?? "");
     const [description, setDescription] = useState(product?.description ?? "");
@@ -164,14 +166,25 @@ export const ProductForm = ({ product, onSubmit }: ProductFormProps) => {
                 error={visibleErrors.stock}
             />
 
-            <label className="product-form__checkbox">
-                <input
-                    type="checkbox"
-                    checked={isFeatured}
-                    onChange={(event) => setIsFeatured(event.target.checked)}
-                />
-                Destacado: mostrar en "Nuestros favoritos" (hasta 4)
-            </label>
+            <div>
+                <label className="product-form__checkbox">
+                    <input
+                        type="checkbox"
+                        checked={isFeatured}
+                        onChange={(event) => setIsFeatured(event.target.checked)}
+                        disabled={!canBeFeatured}
+                        aria-describedby={canBeFeatured ? undefined : "featured-hint"}
+                    />
+                    Destacado: mostrar en "Nuestros favoritos" (hasta {FEATURED_LIMIT})
+                </label>
+
+                {!canBeFeatured && (
+                    <p id="featured-hint" className="product-form__hint">
+                        Ya hay {FEATURED_LIMIT} destacados. Para sumar este, primero
+                        desmarcá otro.
+                    </p>
+                )}
+            </div>
 
             <FormField
                 id="image"

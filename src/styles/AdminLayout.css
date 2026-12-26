@@ -133,6 +133,12 @@
         flex-shrink: 0;
         gap: var(--space-lg);
         padding: var(--space-lg);
+
+        /* Queda fija: solo se desplaza el contenido */
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        overflow-y: auto; /* si la pantalla es muy baja, no se corta ningún link */
     }
 
     .admin-layout__header {

@@ -11,6 +11,8 @@ import { useProducts } from "../../hooks/useProducts";
 import { uploadProductImage } from "../../services/images.service";
 import {
     createProduct,
+    FEATURED_LIMIT,
+    getFeaturedProducts,
     getProductById,
     updateProduct,
 } from "../../services/products.service";
@@ -28,22 +30,28 @@ export const AdminProductFormPage = () => {
     const navigate = useNavigate();
 
     const [product, setProduct] = useState<Product | null>(null);
-    const [isLoading, setIsLoading] = useState(isEditing); // al crear no hay nada que cargar
+    const [featuredCount, setFeaturedCount] = useState(0); // cuántos destacados hay
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
     const [attempt, setAttempt] = useState(0); // número de intento
 
     useEffect(() => {
-        if (!id) return; // producto nuevo: no hay nada que pedir
-
         let ignore = false;
 
-        const fetchProduct = async () => {
+        const fetchData = async () => {
             try {
-                const product = await getProductById(id);
+                // Promise.all: hace los dos pedidos a la vez y espera a que lleguen ambos
+                const [featured, product] = await Promise.all([
+                    getFeaturedProducts(),
+                    id ? getProductById(id) : null, // al crear no hay producto que pedir
+                ]);
 
-                if (!ignore) setProduct(product);
+                if (ignore) return;
+
+                setFeaturedCount(featured.length);
+                setProduct(product);
             } catch (error) {
-                console.error("Error al obtener el producto:", error);
+                console.error("Error al cargar el formulario:", error);
 
                 if (!ignore) setError("Revisá tu conexión a internet y volvé a intentar.");
             } finally {
@@ -51,7 +59,7 @@ export const AdminProductFormPage = () => {
             }
         };
 
-        fetchProduct();
+        fetchData();
 
         return () => {
             ignore = true;
@@ -84,15 +92,18 @@ export const AdminProductFormPage = () => {
 
     const isReady = !isLoading && !error;
 
+    // Hay lugar, o este producto ya ocupa uno (así se puede desmarcar)
+    const canBeFeatured = featuredCount < FEATURED_LIMIT || Boolean(product?.isFeatured);
+
     return (
         <section className="page">
             <PageHeader title={isEditing ? "Editar producto" : "Nuevo producto"} />
 
-            {isLoading && <Spinner label="Cargando producto..." />}
+            {isLoading && <Spinner label="Cargando formulario..." />}
 
             {error && (
                 <ErrorMessage
-                    title="No pudimos cargar el producto"
+                    title="No pudimos cargar el formulario"
                     message={error}
                     onRetry={handleRetry}
                 />
@@ -107,10 +118,16 @@ export const AdminProductFormPage = () => {
 
             {/* Editar: se dibuja recién cuando llegó el producto, para arrancar con sus datos */}
             {isReady && isEditing && product && (
-                <ProductForm product={product} onSubmit={handleSubmit} />
+                <ProductForm
+                    product={product}
+                    canBeFeatured={canBeFeatured}
+                    onSubmit={handleSubmit}
+                />
             )}
 
-            {!isEditing && <ProductForm onSubmit={handleSubmit} />}
+            {isReady && !isEditing && (
+                <ProductForm canBeFeatured={canBeFeatured} onSubmit={handleSubmit} />
+            )}
         </section>
     );
 };

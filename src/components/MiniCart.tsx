@@ -8,7 +8,7 @@ import { Icon } from "./ui/Icon";
 
 import "../styles/MiniCart.css";
 
-/* Resumen del carrito: un panel que entra desde la izquierda.
+/* Resumen del carrito: un panel que entra desde la derecha.
    Es para mirar: las cantidades se cambian en la página /cart.
    Usa <dialog>, igual que ConfirmDialog: ya resuelve Escape, el foco y tapar la página. */
 

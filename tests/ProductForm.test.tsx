@@ -33,7 +33,7 @@ const fillForm = async (user: ReturnType<typeof setup>) => {
 describe("ProductForm", () => {
     it("vacío, muestra los errores recién al enviar y no guarda", async () => {
         const user = setup();
-        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm canBeFeatured onSubmit={onSubmit} />);
         expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 
         await user.click(screen.getByRole("button", { name: "Crear producto" }));
@@ -44,7 +44,7 @@ describe("ProductForm", () => {
 
     it("permite marcar el producto como destacado", async () => {
         const user = setup();
-        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm canBeFeatured onSubmit={onSubmit} />);
 
         await fillForm(user);
         await user.click(screen.getByRole("checkbox", { name: /Destacado/ }));
@@ -56,9 +56,20 @@ describe("ProductForm", () => {
         );
     });
 
+    it("si no quedan lugares, bloquea la casilla y explica por qué", async () => {
+        const user = setup();
+        renderWithProviders(<ProductForm canBeFeatured={false} onSubmit={onSubmit} />);
+        const checkbox = screen.getByRole("checkbox", { name: /Destacado/ });
+
+        await user.click(checkbox);
+
+        expect(checkbox).not.toBeChecked();
+        expect(checkbox).toHaveAccessibleDescription(/Ya hay 4 destacados/);
+    });
+
     it("entrega los datos sin espacios de más, con precio y stock como números", async () => {
         const user = setup();
-        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm canBeFeatured onSubmit={onSubmit} />);
 
         await fillForm(user);
         await user.click(screen.getByRole("button", { name: "Crear producto" }));
@@ -77,7 +88,7 @@ describe("ProductForm", () => {
     });
 
     it("al editar, arranca con los datos del producto", () => {
-        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm product={mochila} canBeFeatured onSubmit={onSubmit} />);
 
         expect(screen.getByLabelText("Nombre")).toHaveValue("Mochila");
         expect(screen.getByLabelText("Precio")).toHaveValue(50000);
@@ -87,7 +98,7 @@ describe("ProductForm", () => {
 
     it("con una foto válida, la muestra y la entrega", async () => {
         const user = setup();
-        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm product={mochila} canBeFeatured onSubmit={onSubmit} />);
 
         await user.upload(screen.getByLabelText("Foto (opcional)"), photo);
         expect(screen.getByAltText("Vista previa de la foto")).toBeInTheDocument();
@@ -99,7 +110,7 @@ describe("ProductForm", () => {
     it("rechaza un archivo que no es una foto", async () => {
         const user = setup();
         const pdf = new File(["texto"], "lista.pdf", { type: "application/pdf" });
-        renderWithProviders(<ProductForm product={mochila} onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm product={mochila} canBeFeatured onSubmit={onSubmit} />);
 
         await user.upload(screen.getByLabelText("Foto (opcional)"), pdf);
         await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
@@ -111,7 +122,7 @@ describe("ProductForm", () => {
     it("si falla el guardado, avisa y conserva lo escrito", async () => {
         const user = setup();
         onSubmit.mockRejectedValue(new Error("Sin conexión"));
-        renderWithProviders(<ProductForm onSubmit={onSubmit} />);
+        renderWithProviders(<ProductForm canBeFeatured onSubmit={onSubmit} />);
 
         await fillForm(user);
         await user.click(screen.getByRole("button", { name: "Crear producto" }));

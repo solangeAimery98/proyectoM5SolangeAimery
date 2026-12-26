@@ -66,7 +66,7 @@ export const getProductsByCategory = async (
 };
 
 // Obtener los favoritos de la portada: los que el admin marcó como destacados
-const FEATURED_LIMIT = 4;
+export const FEATURED_LIMIT = 4;
 
 export const getFeaturedProducts = async (): Promise<Product[]> => {
     if (!navigator.onLine) throw new Error("Sin conexión a internet");

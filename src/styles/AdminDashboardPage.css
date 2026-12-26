@@ -1,0 +1,33 @@
+/* =========================================
+   ADMIN DASHBOARD PAGE
+   Mobile-first: todo en una columna.
+   ========================================= */
+
+.dashboard__stats,
+.dashboard__charts {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.dashboard__charts {
+    gap: var(--space-xl);
+    margin-top: var(--space-lg);
+}
+
+.dashboard__title {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+/* Pantallas grandes: tres tarjetas en fila y los gráficos lado a lado */
+@media (min-width: 1024px) {
+    .dashboard__stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dashboard__charts {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-2xl);
+    }
+}

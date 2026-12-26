@@ -124,6 +124,22 @@ export const listenAllOrders = (
     return listenOrders(q, onChange, onError);
 };
 
+// Solo admin: escuchar las órdenes creadas desde una fecha, para las métricas.
+// Sin limit: si faltara alguna, los totales darían mal
+export const listenOrdersSince = (
+    since: Date,
+    onChange: (orders: Order[]) => void,
+    onError: (error: Error) => void,
+) => {
+    const q = query(
+        collection(db, "orders"),
+        where("createdAt", ">=", since),
+        orderBy("createdAt", "desc"),
+    );
+
+    return listenOrders(q, onChange, onError);
+};
+
 // Escuchar una orden (null si no existe o es de otra persona).
 // Devuelve la función para dejar de escuchar
 export const listenOrder = (

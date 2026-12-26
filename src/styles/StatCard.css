@@ -1,0 +1,23 @@
+/* =========================================
+   STAT CARD
+   ========================================= */
+
+.stat-card {
+    padding: var(--space-lg);
+
+    background-color: var(--background-2);
+    border-radius: var(--radius-lg);
+}
+
+.stat-card__label {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+}
+
+.stat-card__value {
+    margin: 0;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    overflow-wrap: anywhere; /* un monto muy largo no se sale de la tarjeta */
+}

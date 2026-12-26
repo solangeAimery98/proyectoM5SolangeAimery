@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,6 +8,7 @@ import {
     createOrder,
     listenAllOrders,
     listenOrder,
+    listenOrdersSince,
     listenUserOrders,
     updateOrderStatus,
 } from "../src/services/orders.service";
@@ -214,6 +215,44 @@ describe("mis órdenes", () => {
 });
 
 describe("panel admin", () => {
+    it("el inicio muestra las métricas y se actualiza cuando entra una orden", async () => {
+        let sendOrders: (orders: Order[]) => void = () => {};
+        vi.mocked(listenOrdersSince).mockImplementation((_since, onChange) => {
+            sendOrders = onChange; // la guardamos para simular una compra después
+            onChange([order]);
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: admin, path: "/admin" });
+        const card = (label: string) => screen.getByText(label).parentElement;
+
+        expect(card("Ventas")).toHaveTextContent("$170.000");
+        expect(screen.getByText("Mochila").closest("li")).toHaveTextContent("2");
+
+        act(() => sendOrders([order, { ...order, id: "orden-2", total: 30000 }]));
+
+        expect(card("Ventas")).toHaveTextContent("$200.000");
+        expect(card("Ticket promedio")).toHaveTextContent("$100.000");
+        expect(screen.getByText("Mochila").closest("li")).toHaveTextContent("4");
+    });
+
+    it("si fallan las métricas, avisa y permite reintentar", async () => {
+        const user = userEvent.setup();
+        vi.mocked(listenOrdersSince).mockImplementationOnce((_since, _onChange, onError) => {
+            onError(new Error("Sin conexión"));
+            return () => {};
+        });
+        renderWithProviders(<App />, { user: admin, path: "/admin" });
+        expect(screen.getByText("No pudimos cargar las métricas")).toBeInTheDocument();
+
+        vi.mocked(listenOrdersSince).mockImplementation((_since, onChange) => {
+            onChange([]);
+            return () => {};
+        });
+        await user.click(screen.getByRole("button", { name: "Reintentar" }));
+
+        expect(screen.getByText("Todavía no hay órdenes para resumir")).toBeInTheDocument();
+    });
+
     it("cambia el estado de una orden", async () => {
         const user = userEvent.setup();
         vi.mocked(updateOrderStatus).mockResolvedValue();

@@ -1,0 +1,50 @@
+/* =========================================
+   BAR LIST
+   ========================================= */
+
+.bar-list {
+    display: grid;
+    gap: var(--space-md);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Nombre y número en una fila; la barra debajo, a todo el ancho */
+.bar-list__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-xs) var(--space-md);
+
+    font-size: var(--font-size-sm);
+}
+
+.bar-list__value {
+    font-weight: 700;
+}
+
+.bar-list__track {
+    grid-column: 1 / -1; /* de la primera a la última columna */
+
+    height: 10px;
+    overflow: hidden;
+
+    background-color: var(--background-3);
+    border-radius: var(--radius-md);
+}
+
+.bar-list__bar {
+    height: 100%;
+
+    background-color: var(--primary);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+
+    transition: width 0.3s ease; /* se estira cuando entra una compra */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar-list__bar {
+        transition: none;
+    }
+}

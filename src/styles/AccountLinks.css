@@ -1,0 +1,46 @@
+/* =========================================
+   ACCOUNT LINKS (opciones de la cuenta)
+   ========================================= */
+
+.account-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.account-links__item {
+    display: block;
+    width: 100%;
+    padding: 10px var(--space-md);
+
+    /* "Cerrar sesión" es un <button>: se le quita el aspecto propio del navegador */
+    background-color: transparent;
+    border: none;
+
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--font-size-md);
+    text-align: left;
+    text-decoration: none;
+}
+
+.account-links__item:hover {
+    background-color: var(--background-3);
+    color: var(--foreground);
+}
+
+/* NavLink agrega "active" en la página actual */
+.account-links__item.active {
+    font-weight: 700;
+}
+
+.account-links__item:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.account-links__message {
+    margin: 0;
+    padding: 10px var(--space-md);
+    color: var(--muted);
+}

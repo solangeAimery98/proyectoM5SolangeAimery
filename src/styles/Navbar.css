@@ -1,324 +1,236 @@
 /* =========================================
    NAVBAR
-   Mobile-first: los estilos base son para celular
-   y los @media (min-width) agregan ajustes para pantallas grandes.
+   Mobile-first: base para celular; desde 1024px entran las categorías en la barra.
    ========================================= */
 
 .navbar {
-    position: sticky;
+    position: sticky; /* queda fija arriba al bajar */
     top: 0;
     z-index: 10;
 
-    width: 100%;
     background-color: var(--background-2);
-    color: var(--foreground);
     border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    padding: var(--space-sm) var(--space-md);
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
 }
 
-/* En celular los elementos pueden "bajar de línea" (flex-wrap):
-   así el menú desplegable ocupa una fila completa debajo de la barra. */
+/* flex-wrap: el menú abierto baja a una fila propia */
 .navbar__container {
-    max-width: 1200px;
-    margin: 0 auto;
-
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-sm) var(--space-md);
 }
-
-/* =========================================
-   MENU BUTTON (hamburguesa, solo celular)
-   ========================================= */
-
-.navbar__menu-button {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: transparent;
-    color: var(--foreground);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-
-    cursor: pointer;
-
-    transition: background-color 0.2s ease;
-}
-
-.navbar__menu-button:hover {
-    background-color: var(--background-3);
-}
-
-/* =========================================
-   BRAND / LOGO
-   ========================================= */
 
 .navbar__brand {
     color: var(--primary);
     font-family: var(--font-logo);
-    font-size: var(--font-size-xl);
+    font-size: 1.5rem;
     line-height: 1;
-    text-decoration: none;
 }
 
-/* =========================================
-   MENU (links de navegación)
-   ========================================= */
+/* -------------------------------------
+   BOTONES CON ÍCONO
+   ------------------------------------- */
 
-/* Celular: oculto por defecto; ocupa una fila entera al final (order) */
+.navbar__actions {
+    display: flex;
+    gap: var(--space-xs);
+    margin-left: auto; /* empuja los íconos hacia la derecha */
+}
+
+.navbar__icon-button {
+    position: relative; /* el contador se ubica respecto del botón */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-full);
+    color: var(--foreground);
+}
+
+.navbar__icon-button:hover {
+    background-color: var(--background-3);
+}
+
+.navbar__cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    min-width: 18px;
+    padding: 0 4px;
+
+    background-color: var(--primary);
+    border-radius: var(--radius-full);
+    color: var(--primary-foreground);
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+/* -------------------------------------
+   MENÚ: categorías (y cuenta, en celular)
+   ------------------------------------- */
+
 .navbar__menu {
     display: none;
-    order: 4;
+    order: 1; /* debajo de la barra */
     flex-basis: 100%;
 }
 
-/* Celular: se muestra cuando el estado isMenuOpen es true */
 .navbar__menu--open {
     display: block;
 }
 
 .navbar__links {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-
     margin: 0;
     padding: var(--space-sm) 0;
     list-style: none;
-
-    border-top: 1px solid var(--border);
 }
 
 .navbar__link {
     display: block;
-    padding: var(--space-sm) var(--space-md);
+    padding: 10px var(--space-md);
 
-    color: var(--muted);
-    font-weight: 600;
-    text-decoration: none;
-
-    border-radius: var(--radius-md);
-
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease;
+    color: var(--foreground);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
 }
 
 .navbar__link:hover {
-    background-color: var(--background-3);
-    color: var(--foreground);
-}
-
-/* "Cerrar sesión" es un <button>: se le quita el aspecto propio del navegador */
-.navbar__link--button {
-    width: 100%;
-
-    background-color: transparent;
-    border: none;
-
-    font-family: inherit;
-    font-size: inherit;
-    text-align: left;
-
-    cursor: pointer;
-}
-
-/* NavLink agrega la clase "active" cuando su ruta coincide con la URL */
-.navbar__link.active {
-    background-color: var(--background-3);
     color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
-/* =========================================
-   ACTIONS
-   ========================================= */
-
-/* margin-left: auto empuja las acciones hacia la derecha */
-.navbar__actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    margin-left: auto;
+/* La categoría elegida */
+.navbar__link[aria-current] {
+    font-weight: 700;
 }
 
-/* =========================================
-   SHOPPING CART
-   ========================================= */
-
-.navbar__cart-button {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 42px;
-    height: 42px;
-
-    background-color: transparent;
-    color: var(--foreground);
-
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-
-    /* Es un <a> (NavLink): quitamos el subrayado por defecto de los enlaces */
-    text-decoration: none;
-
-    transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease;
+.navbar__menu-account {
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--border);
 }
 
-.navbar__cart-button:hover {
-    background-color: var(--background-3);
-}
-
-/* Celular: el botón que abre el mini carrito no se ve */
-.navbar__cart-desktop {
+/* La cuenta con su ícono aparece recién en desktop */
+.navbar__account {
     display: none;
+    position: relative;
 }
 
-/* Estamos en /cart */
-.navbar__cart-button.active {
-    background-color: var(--background-3);
-    border-color: var(--primary);
-    color: var(--primary);
-}
-
-.navbar__cart-count {
+.navbar__dropdown {
     position: absolute;
-    top: -7px;
-    right: -7px;
+    top: calc(100% + var(--space-sm));
+    right: 0;
 
-    min-width: 19px;
-    height: 19px;
+    min-width: 180px;
+    padding: var(--space-sm) 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0 5px;
-
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-
-    border-radius: 50%;
-
-    font-size: 11px;
-    font-weight: bold;
+    background-color: var(--background-1);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
 }
 
-/* =========================================
-   THEME BUTTON
-   ========================================= */
+/* -------------------------------------
+   BUSCADOR
+   ------------------------------------- */
 
-.navbar__theme-button {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-
-    border: none;
-    border-radius: 50%;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.3s ease,
-        transform 0.2s ease;
+.navbar__search {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 var(--space-md) var(--space-md);
 }
 
-.navbar__theme-button:hover {
-    background-color: var(--primary-hover);
-    transform: rotate(15deg);
-}
+/* -------------------------------------
+   FOCO (navegación con teclado)
+   ------------------------------------- */
 
-/* =========================================
-   FOCUS (navegación con teclado)
-   ========================================= */
-
-.navbar__theme-button:focus-visible,
-.navbar__cart-button:focus-visible,
-.navbar__menu-button:focus-visible,
-.navbar__link:focus-visible,
-.navbar__brand:focus-visible {
+.navbar__brand:focus-visible,
+.navbar__icon-button:focus-visible,
+.navbar__link:focus-visible {
     outline: 2px solid var(--primary);
-    outline-offset: 4px;
+    outline-offset: 2px;
 }
 
 /* =========================================
-   TABLET Y ESCRITORIO (min-width: 768px)
+   DESKTOP
    ========================================= */
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
     .navbar {
-        padding: var(--space-md) var(--space-lg);
+        transition: margin-bottom 0.25s ease;
     }
 
     .navbar__container {
         flex-wrap: nowrap;
         gap: var(--space-lg);
+        height: 112px;
+        padding: 0 var(--space-lg);
+
+        transition: height 0.25s ease;
     }
 
-    /* En pantallas grandes no hace falta la hamburguesa */
+    .navbar__brand {
+        font-size: 2.5rem;
+        transition: font-size 0.25s ease;
+    }
+
     .navbar__menu-button {
         display: none;
     }
 
-    .navbar__brand {
-        font-size: var(--font-size-2xl);
-    }
-
-    /* El carrito pasa de ser un link a un botón que abre el resumen */
-    .navbar__cart-button--mobile {
-        display: none;
-    }
-
-    .navbar__cart-desktop {
-        display: block;
-        position: relative; /* el panel se ubica respecto de este contenedor */
-    }
-
-    /* El menú siempre visible, en el centro de la barra */
     .navbar__menu {
         display: block;
         order: 0;
         flex: 1;
-        flex-basis: auto;
+    }
+
+    /* Si se agranda la ventana con el menú de celular abierto */
+    .navbar__menu-account {
+        display: none;
     }
 
     .navbar__links {
-        flex-direction: row;
+        display: flex;
         justify-content: center;
         gap: var(--space-sm);
         padding: 0;
-        border-top: none;
     }
 
-    .navbar__link {
-        padding: var(--space-sm) var(--space-md);
-        border-radius: var(--radius-full);
+    .navbar__account {
+        display: block;
     }
 
-    .navbar__actions {
-        gap: var(--space-md);
-        margin-left: 0;
+    /* Al bajar, la barra se achica. El margen compensa los 52px que pierde:
+       así el contenido de abajo no pega un salto. */
+    .navbar--compact {
+        margin-bottom: 52px;
+    }
+
+    .navbar--compact .navbar__container {
+        height: 60px;
+    }
+
+    .navbar--compact .navbar__brand {
+        font-size: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar__container,
+    .navbar__brand {
+        transition: none;
     }
 }

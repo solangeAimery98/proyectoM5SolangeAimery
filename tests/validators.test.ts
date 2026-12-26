@@ -21,7 +21,7 @@ const validProduct = {
     description: "De cerámica",
     price: "5000",
     stock: "0", // sin unidades también es válido
-    categoryId: "hogar",
+    categoryId: "iluminacion",
 };
 
 describe("validateLogin", () => {

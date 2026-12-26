@@ -9,7 +9,7 @@ export const mochila: Product = {
     description: "Para la notebook",
     price: 50000,
     stock: 3,
-    categoryId: "accesorios",
+    categoryId: "decoracion",
 };
 
 export const zapatillas: Product = {
@@ -18,7 +18,7 @@ export const zapatillas: Product = {
     description: "Para correr",
     price: 70000,
     stock: 5,
-    categoryId: "ropa",
+    categoryId: "mesas",
 };
 
 export const ana: User = {

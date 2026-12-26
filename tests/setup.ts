@@ -9,3 +9,14 @@ afterEach(cleanup);
 
 // Ningún test se conecta con el Firebase real
 vi.mock("../src/config/firebase", () => ({ auth: { currentUser: null }, db: {} }));
+
+// jsdom no trae estas funciones del navegador (solo existen en los tests de componentes)
+if (typeof HTMLDialogElement !== "undefined") {
+    HTMLDialogElement.prototype.showModal = function () {
+        this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function () {
+        this.open = false;
+    };
+    Element.prototype.scrollIntoView = () => {};
+}

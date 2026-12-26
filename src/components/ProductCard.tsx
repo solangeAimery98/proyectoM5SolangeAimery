@@ -10,7 +10,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
-  // Del id guardado ("ropa") al nombre visible ("Ropa")
+  // Del id guardado ("mesas") al nombre visible ("Mesas")
   const categoryName = CATEGORIES[product.categoryId];
 
   return (

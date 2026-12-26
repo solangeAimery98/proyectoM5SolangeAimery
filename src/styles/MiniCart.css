@@ -1,24 +1,45 @@
 /* =========================================
    MINI CART
-   Panel debajo del ícono del carrito. Navbar.css lo oculta en celular.
+   Panel lateral izquierdo. En celular ocupa toda la pantalla.
    ========================================= */
 
 .mini-cart {
-    position: absolute; /* flota sobre la página, sin empujar el contenido */
-    top: calc(100% + var(--space-md));
-    right: 0;
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-
-    width: 320px;
-    padding: var(--space-md);
+    width: 100%;
+    max-width: none;
+    height: 100dvh; /* dvh: descuenta la barra del navegador en celular */
+    max-height: none;
+    margin: 0; /* sin margen queda pegado a la izquierda */
+    padding: 0;
 
     background-color: var(--background-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    border: none;
+    color: var(--foreground);
+
+    animation: mini-cart-in 0.25s ease-out;
+}
+
+.mini-cart::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Con el panel abierto, la página de atrás no se desplaza */
+html:has(.mini-cart[open]) {
+    overflow: hidden;
+}
+
+@keyframes mini-cart-in {
+    from {
+        transform: translateX(-100%);
+    }
+}
+
+.mini-cart__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+
+    height: 100%;
+    padding: var(--space-lg);
 }
 
 .mini-cart__header {
@@ -37,7 +58,7 @@
     flex-direction: column;
     gap: var(--space-md);
 
-    max-height: 260px;
+    flex: 1; /* ocupa el alto libre: el total y el botón quedan abajo */
     margin: 0;
     padding: 0;
     overflow-y: auto; /* con muchos productos, la lista tiene su propio scroll */
@@ -54,8 +75,8 @@
 .mini-cart__image-container {
     flex-shrink: 0; /* la foto no se achica si el nombre es largo */
 
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     overflow: hidden;
 
     background-color: var(--background-2);
@@ -84,4 +105,16 @@
     margin: 0;
     font-weight: 700;
     text-align: right;
+}
+
+@media (min-width: 768px) {
+    .mini-cart {
+        width: 400px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mini-cart {
+        animation: none;
+    }
 }

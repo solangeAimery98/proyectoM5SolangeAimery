@@ -29,14 +29,7 @@ beforeEach(() => {
     vi.resetAllMocks();
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    // jsdom no trae estas funciones del navegador
-    URL.createObjectURL = () => "blob:foto";
-    HTMLDialogElement.prototype.showModal = function () {
-        this.open = true;
-    };
-    HTMLDialogElement.prototype.close = function () {
-        this.open = false;
-    };
+    URL.createObjectURL = () => "blob:foto"; // jsdom no trae esta función del navegador
 
     vi.mocked(getProducts).mockResolvedValue([mochila, zapatillas]);
     vi.mocked(getCart).mockResolvedValue([]);
@@ -46,7 +39,7 @@ beforeEach(() => {
 const fillNewProduct = async (user: ReturnType<typeof userEvent.setup>) => {
     await user.type(await screen.findByLabelText("Nombre"), "Taza");
     await user.type(screen.getByLabelText("Descripción"), "De cerámica");
-    await user.selectOptions(screen.getByLabelText("Categoría"), "hogar");
+    await user.selectOptions(screen.getByLabelText("Categoría"), "iluminacion");
     await user.type(screen.getByLabelText("Precio"), "5000");
     await user.type(screen.getByLabelText("Stock"), "12");
     await user.upload(screen.getByLabelText("Foto (opcional)"), photo);

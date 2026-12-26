@@ -25,7 +25,7 @@ const setup = () => userEvent.setup({ applyAccept: false });
 const fillForm = async (user: ReturnType<typeof setup>) => {
     await user.type(screen.getByLabelText("Nombre"), "  Taza  ");
     await user.type(screen.getByLabelText("Descripción"), "De cerámica");
-    await user.selectOptions(screen.getByLabelText("Categoría"), "hogar");
+    await user.selectOptions(screen.getByLabelText("Categoría"), "iluminacion");
     await user.type(screen.getByLabelText("Precio"), "5000");
     await user.type(screen.getByLabelText("Stock"), "12");
 };
@@ -53,7 +53,7 @@ describe("ProductForm", () => {
             {
                 name: "Taza",
                 description: "De cerámica",
-                categoryId: "hogar",
+                categoryId: "iluminacion",
                 price: 5000,
                 stock: 12,
             },
@@ -66,7 +66,7 @@ describe("ProductForm", () => {
 
         expect(screen.getByLabelText("Nombre")).toHaveValue("Mochila");
         expect(screen.getByLabelText("Precio")).toHaveValue(50000);
-        expect(screen.getByLabelText("Categoría")).toHaveValue("accesorios");
+        expect(screen.getByLabelText("Categoría")).toHaveValue("decoracion");
         expect(screen.getByRole("button", { name: "Guardar cambios" })).toBeInTheDocument();
     });
 

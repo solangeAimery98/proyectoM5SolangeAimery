@@ -29,6 +29,7 @@ export const ProductsProvider = ({
     const [error, setError] = useState<string>("");
     const [attempt, setAttempt] = useState<number>(0); // número de intento
     const [category, setCategory] = useState<CategoryId | null>(null);
+    const [search, setSearch] = useState<string>("");
 
     useEffect(() => {
         // Evita actualizar el estado si el componente se desmontó
@@ -61,8 +62,20 @@ export const ProductsProvider = ({
         };
     }, [attempt, category]); // si cambia alguno, se vuelven a pedir los productos
 
-    const value = useMemo(
-        () => ({
+    const value = useMemo(() => {
+        // Elegir una categoría borra la búsqueda
+        const changeCategory = (newCategory: CategoryId | null) => {
+            setSearch("");
+
+            // Si es la misma, el efecto no se repite y quedaría cargando para siempre
+            if (newCategory === category) return;
+
+            setIsLoading(true);
+            setError("");
+            setCategory(newCategory);
+        };
+
+        return {
             products,
             isLoading,
             error,
@@ -72,17 +85,15 @@ export const ProductsProvider = ({
                 setAttempt((currentAttempt) => currentAttempt + 1);
             },
             category,
-            changeCategory: (newCategory: CategoryId | null) => {
-                // Si es la misma, el efecto no se repite y quedaría cargando para siempre
-                if (newCategory === category) return;
-
-                setIsLoading(true);
-                setError("");
-                setCategory(newCategory);
+            changeCategory,
+            search,
+            // Buscar mira toda la tienda: por eso saca la categoría elegida
+            changeSearch: (newSearch: string) => {
+                changeCategory(null);
+                setSearch(newSearch);
             },
-        }),
-        [products, isLoading, error, category],
-    );
+        };
+    }, [products, isLoading, error, category, search]);
 
     return (
         <ProductsContext.Provider value={value}>

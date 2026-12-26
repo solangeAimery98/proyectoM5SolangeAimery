@@ -10,6 +10,13 @@
 
     margin: 0 auto;
     padding: var(--space-xl) var(--space-md);
+
+    scroll-margin-top: 60px; /* al llegar desde la Navbar, que no tape el título */
+}
+
+.product-list__clear {
+    margin-bottom: var(--space-lg);
+    text-align: center;
 }
 
 /* Grid: auto-fill crea tantas columnas como entren (mínimo 220px cada una) */

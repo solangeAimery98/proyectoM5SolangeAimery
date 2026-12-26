@@ -70,8 +70,9 @@ describe("compra completa", () => {
 
         // 2. En el carrito, suma otra mochila
         await user.click(
-            screen.getByRole("link", { name: "Carrito de compras: 2 productos" }),
+            screen.getByRole("button", { name: "Carrito de compras: 2 productos" }),
         );
+        await user.click(screen.getByRole("link", { name: "Ver carrito" }));
         await user.click(
             screen.getByRole("button", { name: "Sumar una unidad de Mochila" }),
         );
@@ -126,6 +127,7 @@ describe("catálogo", () => {
         const user = userEvent.setup();
         renderWithProviders(<App />);
         await screen.findByRole("heading", { name: "Mochila" });
+        await user.click(screen.getByRole("button", { name: "Buscar productos" }));
         const search = screen.getByLabelText("Buscar por nombre");
 
         await user.type(search, "zapa");
@@ -149,11 +151,11 @@ describe("catálogo: categoría y detalle", () => {
         renderWithProviders(<App />);
         await screen.findByRole("heading", { name: "Mochila" });
 
-        await user.click(screen.getByRole("button", { name: "Ropa" }));
+        await user.click(screen.getByRole("link", { name: "Mesas" }));
 
         expect(await screen.findByRole("heading", { name: "Zapatillas" })).toBeInTheDocument();
         expect(screen.queryByRole("heading", { name: "Mochila" })).not.toBeInTheDocument();
-        expect(getProductsByCategory).toHaveBeenCalledWith("ropa");
+        expect(getProductsByCategory).toHaveBeenCalledWith("mesas");
     });
 
     it("muestra el detalle de un producto", async () => {

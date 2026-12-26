@@ -1,7 +1,5 @@
-import { useState } from "react";
-
+import { CATEGORIES } from "../config/categories";
 import { ProductCard } from "./ProductCard";
-import { ProductFilters } from "./ProductFilters";
 import { Button } from "./ui/Button";
 import { PageHeader } from "./ui/PageHeader";
 import { Spinner } from "./ui/Spinner";
@@ -13,10 +11,10 @@ import { useProducts } from "../hooks/useProducts";
 import "../styles/ProductList.css";
 
 export const ProductList = () => {
-    const { products, isLoading, error, refetch, category, changeCategory } =
+    const { products, isLoading, error, refetch, category, changeCategory, search } =
         useProducts();
 
-    const [search, setSearch] = useState("");
+    // Espera a que se deje de escribir en el buscador de la Navbar
     const debouncedSearch = useDebounce(search);
 
     // La categoría la filtra Firestore; el nombre se busca entre los productos recibidos
@@ -27,27 +25,25 @@ export const ProductList = () => {
     const isReady = !isLoading && !error;
     const hasFilters = category !== null || debouncedSearch !== "";
 
-    const clearFilters = () => {
-        setSearch("");
-        changeCategory(null);
-    };
+    // El título cuenta qué se está viendo
+    let title = "Todos los productos";
+    if (category) title = CATEGORIES[category];
+    if (debouncedSearch) title = `Resultados para "${debouncedSearch}"`;
+
+    // Sin categoría, y con la búsqueda vacía
+    const clearFilters = () => changeCategory(null);
 
     return (
-        <section className="product-list">
+        <section id="productos" className="product-list">
+            <PageHeader title={title} align="center" />
 
-            <PageHeader
-                eyebrow="Nuestra colección"
-                title="Descubrí nuestros productos"
-                subtitle="Encontrá tus próximos favoritos."
-                align="center"
-            />
-
-            <ProductFilters
-                search={search}
-                onSearchChange={setSearch}
-                category={category}
-                onCategoryChange={changeCategory}
-            />
+            {isReady && visibleProducts.length > 0 && hasFilters && (
+                <div className="product-list__clear">
+                    <Button variant="secondary" size="sm" onClick={clearFilters}>
+                        Ver todos los productos
+                    </Button>
+                </div>
+            )}
 
             {/* Se muestra uno solo: cargando, error, vacío o con datos */}
             {isLoading && <Spinner label="Cargando productos..." />}
@@ -64,7 +60,7 @@ export const ProductList = () => {
                 <EmptyState
                     title="No encontramos productos"
                     message="Probá con otro nombre u otra categoría."
-                    action={<Button onClick={clearFilters}>Limpiar filtros</Button>}
+                    action={<Button onClick={clearFilters}>Ver todos los productos</Button>}
                 />
             )}
 

@@ -99,7 +99,7 @@ describe("productos", () => {
             description: "Nueva",
             price: 60000,
             stock: 3,
-            categoryId: "accesorios",
+            categoryId: "decoracion",
         } as const;
 
         await updateProduct("mochila", data);

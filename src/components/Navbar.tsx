@@ -1,271 +1,197 @@
-import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
+import { Link, useNavigate } from "react-router";
 
-import { useAuth } from "../hooks/useAuth";
+import { CATEGORIES, CATEGORY_IDS } from "../config/categories";
 import { useCart } from "../hooks/useCart";
+import { useProducts } from "../hooks/useProducts";
+import { useScrolled } from "../hooks/useScrolled";
 import { useTheme } from "../hooks/useTheme";
+import { AccountLinks } from "./AccountLinks";
 import { MiniCart } from "./MiniCart";
+import { FormField } from "./ui/FormField";
+import { Icon } from "./ui/Icon";
+
 import "../styles/Navbar.css";
+
+// Lo que se puede abrir desde la barra. Un solo estado: nunca hay dos abiertos a la vez
+type Panel = "menu" | "search" | "account" | "cart";
+
+const PRODUCTS_URL = "/#productos"; // la sección del catálogo, dentro del inicio
 
 export const Navbar = () => {
     const { theme, toggleTheme } = useTheme();
-    const { user, isLoading, logout } = useAuth();
     const { count } = useCart(); // unidades en total
+    const { category, changeCategory, search, changeSearch } = useProducts();
     const navigate = useNavigate();
+    const isScrolled = useScrolled();
 
-    // Estado local: solo la Navbar necesita saber si el menú mobile está abierto
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isCartOpen, setIsCartOpen] = useState(false); // mini carrito (desktop)
+    const [openPanel, setOpenPanel] = useState<Panel | null>(null); // null: todo cerrado
+    const navbarRef = useRef<HTMLElement>(null);
 
     const isDark = theme === "dark";
 
-    const toggleMenu = () => {
-        setIsMenuOpen((currentValue) => !currentValue);
+    const closePanel = () => setOpenPanel(null);
+
+    // Abre el panel; si ya estaba abierto, lo cierra
+    const togglePanel = (panel: Panel) => {
+        setOpenPanel((current) => (current === panel ? null : panel));
     };
 
-    const toggleCart = () => {
-        setIsCartOpen((currentValue) => !currentValue);
+    // Con algo abierto: Escape o un clic afuera de la barra lo cierran
+    useEffect(() => {
+        if (!openPanel) return;
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setOpenPanel(null);
+        };
+
+        const handlePointerDown = (event: PointerEvent) => {
+            if (!navbarRef.current?.contains(event.target as Node)) setOpenPanel(null);
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        document.addEventListener("pointerdown", handlePointerDown);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.removeEventListener("pointerdown", handlePointerDown);
+        };
+    }, [openPanel]);
+
+    // Los productos ya se filtran mientras se escribe: Enter lleva hasta ellos
+    const handleSearchSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        closePanel();
+        navigate(PRODUCTS_URL);
     };
-
-    // Al navegar cerramos el menú y el mini carrito para que no tapen la página nueva
-    const closeMenu = () => {
-        setIsMenuOpen(false);
-        setIsCartOpen(false);
-    };
-
-    const handleLogout = async () => {
-        closeMenu();
-
-        // Primero salimos de la página privada: si no, el guardia nos mandaría a /login
-        navigate("/");
-
-        try {
-            await logout();
-        } catch (error) {
-            console.error("No se pudo cerrar la sesión:", error);
-        }
-    };
-
-    // Mismo dibujo para el link (celular) y el botón (desktop)
-    const cartLabel = `Carrito de compras: ${count} productos`;
-    const cartIcon = (
-        <>
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="23"
-                height="23"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            >
-                <circle cx="9" cy="21" r="1" />
-                <circle cx="20" cy="21" r="1" />
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-
-            <span className="navbar__cart-count">
-                {count}
-            </span>
-        </>
-    );
 
     return (
-        <header className="navbar">
+        <header
+            ref={navbarRef}
+            className={`navbar ${isScrolled ? "navbar--compact" : ""}`}
+        >
             <div className="navbar__container">
-
-                {/* Botón hamburguesa: solo se ve en celular */}
+                {/* Botón hamburguesa: no se ve en desktop */}
                 <button
                     type="button"
-                    className="navbar__menu-button"
-                    onClick={toggleMenu}
-                    aria-expanded={isMenuOpen}
+                    className="navbar__icon-button navbar__menu-button"
+                    onClick={() => togglePanel("menu")}
+                    aria-expanded={openPanel === "menu"}
                     aria-controls="navbar-menu"
-                    aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                    aria-label={openPanel === "menu" ? "Cerrar menú" : "Abrir menú"}
                 >
-                    {isMenuOpen ? (
-                        // Ícono X
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="22"
-                            height="22"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M18 6 6 18" />
-                            <path d="m6 6 12 12" />
-                        </svg>
-                    ) : (
-                        // Ícono hamburguesa
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="22"
-                            height="22"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M4 6h16" />
-                            <path d="M4 12h16" />
-                            <path d="M4 18h16" />
-                        </svg>
-                    )}
+                    <Icon name={openPanel === "menu" ? "close" : "menu"} />
                 </button>
 
-                {/* Logo: Link navega al inicio sin recargar la página */}
-                <Link to="/" className="navbar__brand" onClick={closeMenu}>
+                {/* El logo vuelve al inicio, con todos los productos */}
+                <Link
+                    to="/"
+                    className="navbar__brand"
+                    onClick={() => {
+                        closePanel();
+                        changeCategory(null);
+                    }}
+                >
                     Morada
                 </Link>
 
-                {/* Navegación principal: NavLink agrega la clase "active" a la sección actual */}
                 <nav
                     id="navbar-menu"
-                    className={`navbar__menu ${isMenuOpen ? "navbar__menu--open" : ""}`}
+                    className={`navbar__menu ${openPanel === "menu" ? "navbar__menu--open" : ""}`}
                     aria-label="Navegación principal"
                 >
                     <ul className="navbar__links">
-                        <li>
-                            {/* end: solo está activo en "/" exacto */}
-                            <NavLink to="/" end className="navbar__link" onClick={closeMenu}>
-                                Inicio
-                            </NavLink>
-                        </li>
-
-                        {/* Con sesión iniciada (cliente o admin) */}
-                        {user && (
-                            <li>
-                                <NavLink to="/orders" className="navbar__link" onClick={closeMenu}>
-                                    Mis órdenes
-                                </NavLink>
-                            </li>
-                        )}
-
-                        {/* Solo admin. Ocultar el link no protege la ruta */}
-                        {user?.role === "admin" && (
-                            <li>
-                                <NavLink to="/admin" className="navbar__link" onClick={closeMenu}>
-                                    Panel admin
-                                </NavLink>
-                            </li>
-                        )}
-
-                        {/* Es un botón porque hace una acción, no navega */}
-                        {user && (
-                            <li>
-                                <button
-                                    type="button"
-                                    className="navbar__link navbar__link--button"
-                                    onClick={handleLogout}
+                        {CATEGORY_IDS.map((id) => (
+                            <li key={id}>
+                                <Link
+                                    to={PRODUCTS_URL}
+                                    className="navbar__link"
+                                    aria-current={category === id ? "true" : undefined}
+                                    onClick={() => {
+                                        closePanel();
+                                        changeCategory(id);
+                                    }}
                                 >
-                                    Cerrar sesión
-                                </button>
+                                    {CATEGORIES[id]}
+                                </Link>
                             </li>
-                        )}
-
-                        {/* Visitante: esperamos a isLoading para no mostrarlo por error */}
-                        {!isLoading && !user && (
-                            <li>
-                                <NavLink to="/login" className="navbar__link" onClick={closeMenu}>
-                                    Iniciar sesión
-                                </NavLink>
-                            </li>
-                        )}
+                        ))}
                     </ul>
+
+                    {/* En celular, la cuenta va adentro del menú */}
+                    {openPanel === "menu" && (
+                        <div className="navbar__menu-account">
+                            <AccountLinks onSelect={closePanel} />
+                        </div>
+                    )}
                 </nav>
 
-                {/* Acciones */}
                 <div className="navbar__actions">
-
-                    {/* Carrito en celular: link directo a la página */}
-                    <NavLink
-                        to="/cart"
-                        className="navbar__cart-button navbar__cart-button--mobile"
-                        onClick={closeMenu}
-                        aria-label={cartLabel}
-                    >
-                        {cartIcon}
-                    </NavLink>
-
-                    {/* Carrito en desktop: botón que abre el resumen */}
-                    <div className="navbar__cart-desktop">
-                        <button
-                            type="button"
-                            className="navbar__cart-button"
-                            onClick={toggleCart}
-                            aria-expanded={isCartOpen}
-                            aria-label={cartLabel}
-                        >
-                            {cartIcon}
-                        </button>
-
-                        {isCartOpen && <MiniCart onClose={closeMenu} />}
-                    </div>
-
-                    {/* Selector de tema: es un botón porque hace una acción en la misma página */}
                     <button
                         type="button"
-                        className="navbar__theme-button"
-                        onClick={toggleTheme}
-                        aria-label={
-                            isDark
-                                ? "Activar modo claro"
-                                : "Activar modo oscuro"
-                        }
-                        aria-pressed={isDark}
-                        title={isDark ? "Modo claro" : "Modo oscuro"}
+                        className="navbar__icon-button"
+                        onClick={() => togglePanel("search")}
+                        aria-expanded={openPanel === "search"}
+                        aria-label="Buscar productos"
                     >
-                        {isDark ? (
-                            // Sol
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="22"
-                                height="22"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <circle cx="12" cy="12" r="4" />
-                                <path d="M12 2v2" />
-                                <path d="M12 20v2" />
-                                <path d="m4.93 4.93 1.42 1.42" />
-                                <path d="m17.65 17.65 1.42 1.42" />
-                                <path d="M2 12h2" />
-                                <path d="M20 12h2" />
-                                <path d="m6.35 17.65-1.42 1.42" />
-                                <path d="m19.07 4.93-1.42 1.42" />
-                            </svg>
-                        ) : (
-                            // Luna
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="22"
-                                height="22"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.268c.344-.215.825-.003.803.401" />
-                            </svg>
-                        )}
+                        <Icon name="search" />
                     </button>
 
+                    {/* Cuenta: solo en desktop */}
+                    <div className="navbar__account">
+                        <button
+                            type="button"
+                            className="navbar__icon-button"
+                            onClick={() => togglePanel("account")}
+                            aria-expanded={openPanel === "account"}
+                            aria-label="Tu cuenta"
+                        >
+                            <Icon name="user" />
+                        </button>
+
+                        {openPanel === "account" && (
+                            <div className="navbar__dropdown">
+                                <AccountLinks onSelect={closePanel} />
+                            </div>
+                        )}
+                    </div>
+
+                    <button
+                        type="button"
+                        className="navbar__icon-button"
+                        onClick={() => togglePanel("cart")}
+                        aria-haspopup="dialog"
+                        aria-label={`Carrito de compras: ${count} productos`}
+                    >
+                        <Icon name="bag" />
+                        <span className="navbar__cart-count">{count}</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className="navbar__icon-button"
+                        onClick={toggleTheme}
+                        aria-label={isDark ? "Activar modo claro" : "Activar modo oscuro"}
+                    >
+                        <Icon name={isDark ? "sun" : "moon"} />
+                    </button>
                 </div>
             </div>
+
+            {openPanel === "search" && (
+                <form className="navbar__search" onSubmit={handleSearchSubmit}>
+                    <FormField
+                        id="search"
+                        label="Buscar por nombre"
+                        type="search"
+                        value={search}
+                        onChange={(event) => changeSearch(event.target.value)}
+                        autoFocus // recién se abrió: se puede escribir directamente
+                    />
+                </form>
+            )}
+
+            {openPanel === "cart" && <MiniCart onClose={closePanel} />}
         </header>
     );
 };

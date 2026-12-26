@@ -81,7 +81,7 @@ describe("login", () => {
         renderWithProviders(<App />, { user: ana, path: "/login" });
 
         expect(
-            await screen.findByRole("heading", { name: "Descubrí nuestros productos" }),
+            await screen.findByRole("heading", { name: "Todos los productos" }),
         ).toBeInTheDocument();
     });
 });

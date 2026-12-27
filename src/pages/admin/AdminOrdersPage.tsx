@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { OrderStatusBadge } from "../../components/OrderStatusBadge";
+import { AdminOrderRow } from "../../components/AdminOrderRow";
 import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
@@ -9,7 +9,6 @@ import { Spinner } from "../../components/ui/Spinner";
 import { ORDER_STATUS, ORDER_STATUSES } from "../../config/orderStatus";
 import { listenAllOrders, updateOrderStatus } from "../../services/orders.service";
 import type { Order, OrderStatus } from "../../types/Order";
-import { formatDate, formatPrice } from "../../utils/format";
 
 import "../../styles/Page.css";
 import "../../styles/AdminOrdersPage.css";
@@ -131,43 +130,12 @@ export const AdminOrdersPage = () => {
             {isReady && orders.length > 0 && (
                 <ul className="admin-orders__list">
                     {orders.map((order) => (
-                        <li key={order.id} className="admin-orders__item">
-                            <div className="admin-orders__info">
-                                <p className="admin-orders__detail">
-                                    {formatDate(order.createdAt)} ·{" "}
-                                    {order.userEmail ?? "Sin email"}
-                                </p>
-                                <p className="admin-orders__detail">
-                                    {order.items
-                                        .map((item) => `${item.quantity} × ${item.name}`)
-                                        .join(", ")}
-                                </p>
-                                <p className="admin-orders__total">
-                                    {formatPrice(order.total)}
-                                </p>
-                            </div>
-
-                            <OrderStatusBadge status={order.status} />
-
-                            <select
-                                className="admin-orders__select"
-                                value={order.status}
-                                onChange={(event) =>
-                                    handleStatusChange(
-                                        order.id,
-                                        event.target.value as OrderStatus,
-                                    )
-                                }
-                                disabled={updatingId === order.id}
-                                aria-label={`Cambiar el estado de la orden de ${order.userEmail ?? "un cliente"}`}
-                            >
-                                {ORDER_STATUSES.map((status) => (
-                                    <option key={status} value={status}>
-                                        {ORDER_STATUS[status]}
-                                    </option>
-                                ))}
-                            </select>
-                        </li>
+                        <AdminOrderRow
+                            key={order.id}
+                            order={order}
+                            isUpdating={updatingId === order.id}
+                            onStatusChange={handleStatusChange}
+                        />
                     ))}
                 </ul>
             )}

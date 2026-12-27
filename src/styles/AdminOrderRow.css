@@ -1,0 +1,45 @@
+/* =========================================
+   ADMIN ORDER ROW
+   Mobile-first: estado y selector van debajo de los datos;
+   en pantallas grandes, a la derecha.
+   ========================================= */
+
+.admin-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Celular: los datos ocupan una línea entera */
+.admin-order__info {
+    flex-basis: 100%;
+}
+
+.admin-order__detail {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere; /* un email muy largo no rompe el ancho */
+}
+
+.admin-order__total {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+}
+
+.admin-order__select {
+    width: auto;
+    min-height: 44px; /* tamaño cómodo para tocar con el dedo */
+}
+
+/* Tablet en adelante: todo en una línea */
+@media (min-width: 768px) {
+    .admin-order__info {
+        flex: 1;
+    }
+}

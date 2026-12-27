@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 
-import { Button } from "../../components/ui/Button";
+import { AdminProductRow } from "../../components/AdminProductRow";
 import { ButtonLink } from "../../components/ui/ButtonLink";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
 import { Spinner } from "../../components/ui/Spinner";
-import { CATEGORIES } from "../../config/categories";
 import { useProducts } from "../../hooks/useProducts";
 import { deleteProduct, getProducts } from "../../services/products.service";
 import type { Product } from "../../types/Product";
-import { formatPrice } from "../../utils/format";
 
 import "../../styles/Page.css";
 import "../../styles/AdminProductsPage.css";
@@ -121,47 +119,11 @@ export const AdminProductsPage = () => {
             {isReady && products.length > 0 && (
                 <ul className="admin-products__list">
                     {products.map((product) => (
-                        <li key={product.id} className="admin-products__item">
-                            <div className="admin-products__image-container">
-                                {product.image && (
-                                    <img
-                                        src={product.image}
-                                        alt="" // decorativa: el nombre está al lado
-                                        className="admin-products__image"
-                                    />
-                                )}
-                            </div>
-
-                            <div className="admin-products__info">
-                                <h2 className="admin-products__name">{product.name}</h2>
-                                <p className="admin-products__detail">
-                                    {CATEGORIES[product.categoryId]} ·{" "}
-                                    {formatPrice(product.price)} · Stock:{" "}
-                                    {product.stock}
-                                    {product.isFeatured && " · Destacado"}
-                                </p>
-                            </div>
-
-                            <div className="admin-products__actions">
-                                <ButtonLink
-                                    to={`/admin/products/${product.id}/edit`}
-                                    variant="secondary"
-                                    size="sm"
-                                    aria-label={`Editar ${product.name}`}
-                                >
-                                    Editar
-                                </ButtonLink>
-
-                                <Button
-                                    variant="danger"
-                                    size="sm"
-                                    onClick={() => setProductToDelete(product)}
-                                    aria-label={`Eliminar ${product.name}`}
-                                >
-                                    Eliminar
-                                </Button>
-                            </div>
-                        </li>
+                        <AdminProductRow
+                            key={product.id}
+                            product={product}
+                            onDelete={setProductToDelete}
+                        />
                     ))}
                 </ul>
             )}

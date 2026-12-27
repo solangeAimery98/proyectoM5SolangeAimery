@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
-
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
+import { useModal } from "../hooks/useModal";
 import { formatPrice } from "../utils/format";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";
@@ -20,15 +19,7 @@ interface MiniCartProps {
 export const MiniCart = ({ onClose }: MiniCartProps) => {
     const { user } = useAuth();
     const { items, total, isLoading, error } = useCart();
-    const dialogRef = useRef<HTMLDialogElement>(null);
-
-    useEffect(() => {
-        const dialog = dialogRef.current;
-
-        dialog?.showModal();
-
-        return () => dialog?.close();
-    }, []); // solo al aparecer
+    const dialogRef = useModal();
 
     // Qué decir cuando no hay productos para mostrar
     let message = "Tu carrito está vacío";

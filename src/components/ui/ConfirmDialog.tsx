@@ -1,5 +1,4 @@
-import { useEffect, useRef } from "react";
-
+import { useModal } from "../../hooks/useModal";
 import { Button } from "./Button";
 
 import "../../styles/ui/ConfirmDialog.css";
@@ -27,15 +26,7 @@ export const ConfirmDialog = ({
     onConfirm,
     onCancel,
 }: ConfirmDialogProps) => {
-    const dialogRef = useRef<HTMLDialogElement>(null); // acceso directo a la etiqueta
-
-    useEffect(() => {
-        const dialog = dialogRef.current;
-
-        dialog?.showModal();
-
-        return () => dialog?.close();
-    }, []); // solo al aparecer
+    const dialogRef = useModal();
 
     return (
         <dialog

@@ -6,6 +6,7 @@ import type { Product, ProductData } from "../types/Product";
 import { IMAGE_TYPES, validateImage, validateProduct } from "../utils/validators";
 import { Button } from "./ui/Button";
 import { ButtonLink } from "./ui/ButtonLink";
+import { Field } from "./ui/Field";
 import { FormField } from "./ui/FormField";
 
 import "../styles/ProductForm.css";
@@ -89,11 +90,7 @@ export const ProductForm = ({ product, canBeFeatured, onSubmit }: ProductFormPro
                 error={visibleErrors.name}
             />
 
-            <div className="form-field">
-                <label htmlFor="description" className="form-field__label">
-                    Descripción
-                </label>
-
+            <Field id="description" label="Descripción" error={visibleErrors.description}>
                 <textarea
                     id="description"
                     className="form-field__input"
@@ -105,19 +102,9 @@ export const ProductForm = ({ product, canBeFeatured, onSubmit }: ProductFormPro
                         visibleErrors.description ? "description-error" : undefined
                     }
                 />
+            </Field>
 
-                {visibleErrors.description && (
-                    <p id="description-error" className="form-field__error" role="alert">
-                        {visibleErrors.description}
-                    </p>
-                )}
-            </div>
-
-            <div className="form-field">
-                <label htmlFor="categoryId" className="form-field__label">
-                    Categoría
-                </label>
-
+            <Field id="categoryId" label="Categoría" error={visibleErrors.categoryId}>
                 <select
                     id="categoryId"
                     className="form-field__input"
@@ -137,13 +124,7 @@ export const ProductForm = ({ product, canBeFeatured, onSubmit }: ProductFormPro
                         </option>
                     ))}
                 </select>
-
-                {visibleErrors.categoryId && (
-                    <p id="categoryId-error" className="form-field__error" role="alert">
-                        {visibleErrors.categoryId}
-                    </p>
-                )}
-            </div>
+            </Field>
 
             <FormField
                 id="price"

@@ -1,38 +1,27 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-import "../../styles/ui/FormField.css";
+import { Field } from "./Field";
 
-/* Campo de formulario reutilizable: etiqueta + input + mensaje de error. */
+/* Campo de texto reutilizable: un Field con un input adentro. */
 
-interface FormFieldProps extends ComponentPropsWithoutRef<"input"> {
+// Omit: el estilo del input es siempre el mismo, por eso no se acepta className
+interface FormFieldProps extends Omit<ComponentPropsWithoutRef<"input">, "className"> {
     id: string; // obligatorio: une el label con el input
     label: string;
     error?: string;
 }
 
 export const FormField = ({ id, label, error, ...rest }: FormFieldProps) => {
-    const errorId = `${id}-error`;
-
     return (
-        <div className="form-field">
-            <label htmlFor={id} className="form-field__label">
-                {label}
-            </label>
-
+        <Field id={id} label={label} error={error}>
             <input
                 {...rest}
                 id={id}
                 className="form-field__input"
                 // Para lectores de pantalla: el campo tiene un error y este es su mensaje
                 aria-invalid={Boolean(error)}
-                aria-describedby={error ? errorId : undefined}
+                aria-describedby={error ? `${id}-error` : undefined}
             />
-
-            {error && (
-                <p id={errorId} className="form-field__error" role="alert">
-                    {error}
-                </p>
-            )}
-        </div>
+        </Field>
     );
 };

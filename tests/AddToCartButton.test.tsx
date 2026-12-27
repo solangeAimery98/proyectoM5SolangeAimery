@@ -44,7 +44,7 @@ describe("AddToCartButton", () => {
         ]);
     });
 
-    it("se deshabilita al llegar al stock", async () => {
+    it("al llegar al stock, lo dice y se deshabilita", async () => {
         const user = userEvent.setup();
         vi.mocked(getCart).mockResolvedValue([{ product: mochila, quantity: 2 }]); // stock: 3
         renderButton(mochila, ana);
@@ -54,6 +54,7 @@ describe("AddToCartButton", () => {
         await user.click(button);
 
         expect(button).toBeDisabled();
+        expect(button).toHaveAccessibleName("Ya tenés todo el stock: Mochila");
     });
 
     it("sin stock, lo dice y no se puede tocar", async () => {

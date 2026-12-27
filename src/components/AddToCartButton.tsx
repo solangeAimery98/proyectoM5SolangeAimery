@@ -25,7 +25,10 @@ export const AddToCartButton = ({ product }: AddToCartButtonProps) => {
     const canAddMore = quantityInCart < product.stock;
     const isCartReady = !isAuthLoading && !isCartLoading && !error;
 
-    const label = hasStock ? "Agregar al carrito" : "Sin stock";
+    // El texto explica por qué no se puede tocar
+    let label = "Agregar al carrito";
+    if (!canAddMore) label = "Ya tenés todo el stock";
+    if (!hasStock) label = "Sin stock";
 
     const handleClick = () => {
         if (!user) {

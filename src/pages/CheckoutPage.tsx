@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 
+import { OrderSummary } from "../components/OrderSummary";
 import { Button } from "../components/ui/Button";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmptyState } from "../components/ui/EmptyState";
@@ -10,7 +11,6 @@ import { Spinner } from "../components/ui/Spinner";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
 import { createOrder } from "../services/orders.service";
-import { formatPrice } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/CheckoutPage.css";
@@ -27,6 +27,14 @@ export const CheckoutPage = () => {
     const [submitError, setSubmitError] = useState("");
 
     const isReady = !isLoading && !error;
+
+    // Del formato del carrito al de una orden, que es el que muestra OrderSummary
+    const summaryItems = items.map(({ product, quantity }) => ({
+        productId: product.id,
+        name: product.name,
+        price: product.price,
+        quantity,
+    }));
 
     const handleConfirm = async () => {
         if (!user) return; // TypeScript: la ruta ya exige sesión
@@ -76,22 +84,7 @@ export const CheckoutPage = () => {
 
             {isReady && items.length > 0 && (
                 <div className="checkout">
-                    <ul className="checkout__list">
-                        {items.map(({ product, quantity }) => (
-                            <li key={product.id} className="checkout__item">
-                                <span>
-                                    {quantity} × {product.name}
-                                </span>
-                                <span>
-                                    {formatPrice(product.price * quantity)}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <p className="checkout__total">
-                        Total: {formatPrice(total)}
-                    </p>
+                    <OrderSummary items={summaryItems} total={total} />
 
                     <p className="page__text">
                         Es una compra simulada: no se va a realizar ningún cobro.

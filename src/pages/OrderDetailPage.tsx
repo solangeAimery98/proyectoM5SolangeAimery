@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import { OrderStatusBadge } from "../components/OrderStatusBadge";
+import { OrderSummary } from "../components/OrderSummary";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmptyState } from "../components/ui/EmptyState";
 import { ErrorMessage } from "../components/ui/ErrorMessage";
@@ -9,7 +10,7 @@ import { PageHeader } from "../components/ui/PageHeader";
 import { Spinner } from "../components/ui/Spinner";
 import { listenOrder } from "../services/orders.service";
 import type { Order } from "../types/Order";
-import { formatDate, formatPrice } from "../utils/format";
+import { formatDate } from "../utils/format";
 
 import "../styles/Page.css";
 import "../styles/OrderDetailPage.css";
@@ -81,22 +82,7 @@ export const OrderDetailPage = () => {
                         <OrderStatusBadge status={order.status} />
                     </p>
 
-                    <ul className="order-detail__list">
-                        {order.items.map((item) => (
-                            <li key={item.productId} className="order-detail__item">
-                                <span>
-                                    {item.quantity} × {item.name}
-                                </span>
-                                <span>
-                                    {formatPrice(item.price * item.quantity)}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <p className="order-detail__total">
-                        Total: {formatPrice(order.total)}
-                    </p>
+                    <OrderSummary items={order.items} total={order.total} />
 
                     <ButtonLink to="/orders" variant="secondary" fullWidth>
                         Ver mis órdenes

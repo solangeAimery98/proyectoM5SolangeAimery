@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import "../../styles/ui/States.css";
+import "../../styles/ui/State.css";
 
 /* Estado vacío reutilizable: cuando la respuesta fue correcta pero no hay datos
    (sin productos, carrito vacío, sin órdenes). */

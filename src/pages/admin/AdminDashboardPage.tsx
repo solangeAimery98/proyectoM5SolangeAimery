@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { BarList } from "../../components/BarList";
-import { StatCard } from "../../components/StatCard";
+import { BarList } from "../../components/admin/BarList";
+import { StatCard } from "../../components/admin/StatCard";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
 import { PageHeader } from "../../components/ui/PageHeader";
@@ -12,8 +12,8 @@ import type { Order } from "../../types/Order";
 import { formatPrice } from "../../utils/format";
 import { getMetrics } from "../../utils/metrics";
 
-import "../../styles/Page.css";
-import "../../styles/AdminDashboardPage.css";
+import "../../styles/base/Page.css";
+import "../../styles/admin/AdminDashboardPage.css";
 
 /* Portada del panel admin, con las métricas de la tienda: la ruta es /admin (ruta index) */
 

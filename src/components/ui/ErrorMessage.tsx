@@ -1,6 +1,6 @@
 import { Button } from "./Button";
 
-import "../../styles/ui/States.css";
+import "../../styles/ui/State.css";
 
 /* Mensaje de error reutilizable.
    role="alert": el lector de pantalla lo anuncia de inmediato. */

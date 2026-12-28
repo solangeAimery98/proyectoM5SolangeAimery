@@ -9,7 +9,7 @@ import { AuthProvider } from "./contexts/auth/AuthProvider";
 import { CartProvider } from "./contexts/cart/CartProvider";
 import { ProductsProvider } from "./contexts/products/ProductsProvider";
 
-import "./styles/globals.css";
+import "./styles/base/globals.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

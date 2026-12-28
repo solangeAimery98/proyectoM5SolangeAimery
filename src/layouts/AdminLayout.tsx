@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router";
 
-import "../styles/AdminLayout.css";
+import "../styles/admin/AdminLayout.css";
 
 /* Layout del panel de administración: diferenciado del layout de la tienda.
    Solo entran admins: lo controla ProtectedRoute en App.tsx. */

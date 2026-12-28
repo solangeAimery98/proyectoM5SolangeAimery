@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router";
 
-import { Footer } from "../components/Footer";
-import { Navbar } from "../components/Navbar";
+import { Footer } from "../components/navigation/Footer";
+import { Navbar } from "../components/navigation/Navbar";
 import { useAuth } from "../hooks/useAuth";
 
-import "../styles/MainLayout.css";
+import "../styles/navigation/MainLayout.css";
 
 /* Layout de la tienda (cliente): Navbar fija, la página actual y el Footer */
 

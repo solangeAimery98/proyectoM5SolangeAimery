@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 
-import { ProductForm } from "../../components/ProductForm";
+import { ProductForm } from "../../components/admin/ProductForm";
 import { ButtonLink } from "../../components/ui/ButtonLink";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
@@ -18,7 +18,7 @@ import {
 } from "../../services/products.service";
 import type { Product, ProductData } from "../../types/Product";
 
-import "../../styles/Page.css";
+import "../../styles/base/Page.css";
 
 /* Crear o editar un producto. Rutas: /admin/products/new y /admin/products/:id/edit */
 

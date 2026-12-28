@@ -1,4 +1,5 @@
-import "../../styles/ui/States.css";
+import "../../styles/ui/State.css";
+import "../../styles/ui/Spinner.css";
 
 /* Indicador de carga reutilizable.
    role="status": el lector de pantalla anuncia el texto sin interrumpir. */

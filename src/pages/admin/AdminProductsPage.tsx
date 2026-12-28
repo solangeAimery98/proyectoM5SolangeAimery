@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { AdminProductRow } from "../../components/AdminProductRow";
+import { AdminProductRow } from "../../components/admin/AdminProductRow";
 import { ButtonLink } from "../../components/ui/ButtonLink";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { EmptyState } from "../../components/ui/EmptyState";
@@ -11,8 +11,8 @@ import { useProducts } from "../../hooks/useProducts";
 import { deleteProduct, getProducts } from "../../services/products.service";
 import type { Product } from "../../types/Product";
 
-import "../../styles/Page.css";
-import "../../styles/AdminProductsPage.css";
+import "../../styles/base/Page.css";
+import "../../styles/admin/AdminProductsPage.css";
 
 /* Gestión de productos: la ruta es /admin/products */
 

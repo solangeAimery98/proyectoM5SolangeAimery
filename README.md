@@ -92,25 +92,38 @@ flowchart TD
     C -->|sube la foto| F
 ```
 
+Cada archivo se encuentra con dos preguntas: **¿qué es?** (la carpeta) y **¿de qué tema?** (la subcarpeta).
+
 ```text
 ├── api/                 función serverless que firma las subidas a S3
 ├── docs/                capturas de este README
 ├── public/              logo, firma y fotos de las categorías
 ├── src/
-│   ├── components/      componentes de la tienda y del panel
+│   ├── components/      piezas de pantalla
+│   │   ├── admin/       filas, formulario y métricas del panel
+│   │   ├── auth/        protección de rutas
+│   │   ├── cart/        botón de agregar, carrito lateral y sus filas
+│   │   ├── home/        carrusel, favoritos y preguntas frecuentes
+│   │   ├── navigation/  Navbar, Footer, logo y enlaces
+│   │   ├── orders/      estado y resumen de una orden
+│   │   ├── products/    tarjeta y lista de productos
 │   │   └── ui/          piezas genéricas: Button, Card, FormField, Spinner...
 │   ├── config/          Firebase y valores fijos: categorías, estados, límites
 │   ├── contexts/        estado global: auth, cart, products y theme
 │   ├── hooks/           lógica reutilizable: useCart, useDebounce, useModal...
 │   ├── layouts/         marco de la tienda y marco del panel
-│   ├── pages/           una por ruta; las del panel están en admin/
+│   ├── pages/           una por ruta: admin, auth, cart, errors, home, orders, products
 │   ├── services/        todas las consultas a Firestore y la subida a S3
-│   ├── styles/          todo el CSS
+│   ├── styles/          todo el CSS, por tema; en base/ están los estilos generales
 │   ├── types/           tipos del dominio: Product, Order, User...
-│   └── utils/           funciones puras: validaciones, métricas, formato
-├── tests/               tests unitarios, de componentes y de integración
+│   ├── utils/           funciones puras: métricas, formato y validators/
+│   ├── App.tsx          mapa de rutas
+│   └── main.tsx         punto de entrada
+├── tests/               por tipo: components, hooks, logic, pages, services; ayudas en helpers/
 └── firestore.rules      reglas de seguridad de la base de datos
 ```
+
+Los temas se repiten a propósito: `components/cart`, `pages/cart` y `styles/cart` son las piezas, las pantallas y los estilos del carrito.
 
 ## Decisiones técnicas
 

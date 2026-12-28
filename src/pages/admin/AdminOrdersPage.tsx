@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { AdminOrderRow } from "../../components/AdminOrderRow";
+import { AdminOrderRow } from "../../components/admin/AdminOrderRow";
 import { Button } from "../../components/ui/Button";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ErrorMessage } from "../../components/ui/ErrorMessage";
@@ -10,8 +10,8 @@ import { ORDER_STATUS, ORDER_STATUSES } from "../../config/orderStatus";
 import { listenAllOrders, updateOrderStatus } from "../../services/orders.service";
 import type { Order, OrderStatus } from "../../types/Order";
 
-import "../../styles/Page.css";
-import "../../styles/AdminOrdersPage.css";
+import "../../styles/base/Page.css";
+import "../../styles/admin/AdminOrdersPage.css";
 
 /* Gestión de órdenes: la ruta es /admin/orders */
 

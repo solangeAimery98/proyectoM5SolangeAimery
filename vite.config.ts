@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom', // simula un navegador
-    setupFiles: './tests/setup.ts',
+    setupFiles: './tests/helpers/setup.ts',
     coverage: {
       include: ['src/**/*.{ts,tsx}', 'api/**/*.ts'], // también lo que ningún test usa
     },

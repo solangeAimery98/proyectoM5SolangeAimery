@@ -1,20 +1,20 @@
 import { Routes, Route } from "react-router";
 
-import { GuestRoute } from "./components/GuestRoute";
-import { ProtectedRoute } from "./components/ProtectedRoute";
+import { GuestRoute } from "./components/auth/GuestRoute";
+import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 
 import { MainLayout } from "./layouts/MainLayout";
 import { AdminLayout } from "./layouts/AdminLayout";
 
-import { HomePage } from "./pages/HomePage";
-import { CheckoutPage } from "./pages/CheckoutPage";
-import { ProductDetailPage } from "./pages/ProductDetailPage";
-import { CartPage } from "./pages/CartPage";
-import { LoginPage } from "./pages/LoginPage";
-import { RegisterPage } from "./pages/RegisterPage";
-import { OrdersPage } from "./pages/OrdersPage";
-import { OrderDetailPage } from "./pages/OrderDetailPage";
-import { NotFoundPage } from "./pages/NotFoundPage";
+import { HomePage } from "./pages/home/HomePage";
+import { CheckoutPage } from "./pages/cart/CheckoutPage";
+import { ProductDetailPage } from "./pages/products/ProductDetailPage";
+import { CartPage } from "./pages/cart/CartPage";
+import { LoginPage } from "./pages/auth/LoginPage";
+import { RegisterPage } from "./pages/auth/RegisterPage";
+import { OrdersPage } from "./pages/orders/OrdersPage";
+import { OrderDetailPage } from "./pages/orders/OrderDetailPage";
+import { NotFoundPage } from "./pages/errors/NotFoundPage";
 
 import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
 import { AdminProductFormPage } from "./pages/admin/AdminProductFormPage";

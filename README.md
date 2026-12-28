@@ -36,9 +36,12 @@ E-commerce de muebles y objetos para la casa, con catálogo, carrito, compras y 
 
 ### Celular
 
-| Inicio | Menú | Catálogo | Detalle |
-|---|---|---|---|
-| ![Inicio en celular](docs/capturas/mobile-inicio.webp) | ![Menú desplegado en celular](docs/capturas/mobile-menu.webp) | ![Catálogo en celular, en una columna](docs/capturas/mobile-catalogo.webp) | ![Detalle de un producto en celular](docs/capturas/mobile-producto.webp) |
+Inicio, menú, catálogo y detalle de producto:
+
+<img src="docs/capturas/mobile-inicio.webp" alt="Inicio en celular" width="23%">
+<img src="docs/capturas/mobile-menu.webp" alt="Menú desplegado en celular" width="23%">
+<img src="docs/capturas/mobile-catalogo.webp" alt="Catálogo en celular, en una columna" width="23%">
+<img src="docs/capturas/mobile-producto.webp" alt="Detalle de un producto en celular" width="23%">
 
 ## El cliente
 
